@@ -8,6 +8,8 @@
     <meta name="description" content="Bruno Garcia — Desenvolvedor RPA | Pleno, em Curitiba/PR. Automação de processos com Python, C#, Playwright, Selenium e Power Automate Desktop, integrações via APIs REST e IA aplicada a processos corporativos." />
     <meta name="theme-color" content="#0a0e14" />
     <link rel="canonical" href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/" />
+    <link rel="alternate" hreflang="en" href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/index-en.html" />
 
     <!-- Open Graph: preview ao compartilhar o link (LinkedIn, WhatsApp etc.) -->
     <meta property="og:type" content="website" />
@@ -601,6 +603,21 @@ Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de s
         <div class="cert-grid">
 
             <div class="cert-card">
+                <h3>Curso de C#</h3>
+                <p class="cert-emissor">Danki Code · Jul/2026 · 8 horas</p>
+                <p class="cert-codigo">Credencial: 7e5c980a-9ace-4cbd-9dc5-ff8165bc682c</p>
+                <div class="tech">
+                    <span>C#</span>
+                    <span>.NET</span>
+                    <span>Programação Orientada a Objetos</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-csharp.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
                 <h3>Curso Node.js</h3>
                 <p class="cert-emissor">Danki Code · Jun/2026 · 8 horas</p>
                 <p class="cert-codigo">Credencial: d6c04f46-6fe7-444a-8033-ae5cbac7cbbc</p>
@@ -743,8 +760,35 @@ Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de s
     </div>
 </section>
 <footer>
+    <div class="lang-toggle" aria-label="Idioma do site">
+        <a href="index.html" class="lang-btn lang-ativo" title="Português (Brasil)" aria-label="Português (Brasil)" aria-current="true">
+            <span class="lang-bandeira" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#009b3a"/><path d="M12 3.6 21.4 12 12 20.4 2.6 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.1" fill="#002776"/><path d="M8.3 11.3a6.6 6.6 0 0 1 7.4 1.5" stroke="#ffffff" stroke-width=".9" fill="none"/></svg></span>
+        </a>
+        <a href="index-en.html" class="lang-btn" title="English (US)" aria-label="English (US)">
+            <span class="lang-bandeira" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#b22234"/><g fill="#ffffff"><rect y="1.85" width="24" height="1.85"/><rect y="5.54" width="24" height="1.85"/><rect y="9.23" width="24" height="1.85"/><rect y="12.92" width="24" height="1.85"/><rect y="16.62" width="24" height="1.85"/><rect y="20.31" width="24" height="1.85"/></g><rect width="11" height="11.08" fill="#3c3b6e"/><g fill="#ffffff"><circle cx="2.2" cy="2.2" r=".65"/><circle cx="5.5" cy="2.2" r=".65"/><circle cx="8.8" cy="2.2" r=".65"/><circle cx="3.85" cy="4.4" r=".65"/><circle cx="7.15" cy="4.4" r=".65"/><circle cx="2.2" cy="6.6" r=".65"/><circle cx="5.5" cy="6.6" r=".65"/><circle cx="8.8" cy="6.6" r=".65"/><circle cx="3.85" cy="8.8" r=".65"/><circle cx="7.15" cy="8.8" r=".65"/></g></svg></span>
+        </a>
+    </div>
     <p>© 2026 Bruno Garcia. Todos os direitos reservados.</p>
 </footer>
+
+<div id="modal-curriculo" class="modal-curriculo" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-curriculo-titulo">
+        <button type="button" class="modal-fechar" aria-label="Fechar" data-fechar>×</button>
+        <h3 id="modal-curriculo-titulo">Baixar currículo</h3>
+        <p>Escolha o idioma do arquivo:</p>
+        <div class="modal-opcoes">
+            <a href="assets/Bruno_Garcia_Curriculo.pdf" download class="modal-opcao">
+                <span class="lang-bandeira" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#009b3a"/><path d="M12 3.6 21.4 12 12 20.4 2.6 12z" fill="#fedf00"/><circle cx="12" cy="12" r="4.1" fill="#002776"/><path d="M8.3 11.3a6.6 6.6 0 0 1 7.4 1.5" stroke="#ffffff" stroke-width=".9" fill="none"/></svg></span>
+                <span>Português (BR)</span>
+            </a>
+            <a href="assets/Bruno_Garcia_Resume_EN.pdf" download class="modal-opcao">
+                <span class="lang-bandeira" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#b22234"/><g fill="#ffffff"><rect y="1.85" width="24" height="1.85"/><rect y="5.54" width="24" height="1.85"/><rect y="9.23" width="24" height="1.85"/><rect y="12.92" width="24" height="1.85"/><rect y="16.62" width="24" height="1.85"/><rect y="20.31" width="24" height="1.85"/></g><rect width="11" height="11.08" fill="#3c3b6e"/><g fill="#ffffff"><circle cx="2.2" cy="2.2" r=".65"/><circle cx="5.5" cy="2.2" r=".65"/><circle cx="8.8" cy="2.2" r=".65"/><circle cx="3.85" cy="4.4" r=".65"/><circle cx="7.15" cy="4.4" r=".65"/><circle cx="2.2" cy="6.6" r=".65"/><circle cx="5.5" cy="6.6" r=".65"/><circle cx="8.8" cy="6.6" r=".65"/><circle cx="3.85" cy="8.8" r=".65"/><circle cx="7.15" cy="8.8" r=".65"/></g></svg></span>
+                <span>English (US)</span>
+            </a>
+        </div>
+    </div>
+</div>
 
 <button id="btnTopo">↑</button>
 

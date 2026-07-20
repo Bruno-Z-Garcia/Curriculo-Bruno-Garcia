@@ -5,6 +5,7 @@ Uso: python gerar_curriculo.py
 """
 
 import os
+from itertools import zip_longest
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_JUSTIFY
@@ -279,6 +280,7 @@ story.append(KeepTogether([
 # ---------------------------------------------------------------- cursos
 story += secao("Cursos e Certificações")
 cursos_esq = [
+    "C# — DankiCode (2026)",
     "Node.js — DankiCode (2026)",
     "Inteligência Artificial — DankiCode (2026)",
     "DevOps Essential — DankiCode (2026)",
@@ -291,7 +293,7 @@ cursos_dir = [
     "Pacote Office 365 — Educavy (2022)",
 ]
 t = Table(
-    [[Paragraph(e, bullet_st), Paragraph(d, bullet_st)] for e, d in zip(cursos_esq, cursos_dir)],
+    [[Paragraph(e, bullet_st), Paragraph(d, bullet_st)] for e, d in zip_longest(cursos_esq, cursos_dir, fillvalue="")],
     colWidths=[8.95 * cm, 8.95 * cm],
 )
 t.setStyle(TableStyle([
