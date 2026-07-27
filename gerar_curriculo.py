@@ -285,7 +285,8 @@ story.append(KeepTogether([
 # ---------------------------------------------------------------- cursos
 story += secao("Cursos e Certificações")
 cursos_esq = [
-    "Automação Robótica de Processos (RPA) — DankiCode (em andamento)",
+    "Banco de Dados — DankiCode (2026)",
+    "Automação Robótica de Processos (RPA) — DankiCode (2026)",
     "C# — DankiCode (2026)",
     "Node.js — DankiCode (2026)",
     "Inteligência Artificial — DankiCode (2026)",
@@ -305,8 +306,8 @@ t = Table(
 t.setStyle(TableStyle([
     ("LEFTPADDING", (0, 0), (-1, -1), 0),
     ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-    ("TOPPADDING", (0, 0), (-1, -1), 1.5),
-    ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+    ("TOPPADDING", (0, 0), (-1, -1), 0.8),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 0.8),
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
 ]))
 story.append(t)
