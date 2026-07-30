@@ -247,7 +247,7 @@ for titulo, desc, tech in projetos:
         Paragraph(titulo, funcao_st),
         Paragraph(desc, bullet_st),
         Paragraph(tech, nota_st),
-        Spacer(1, 5),
+        Spacer(1, 3),
     ]))
 
 # ---------------------------------------------------------------- habilidades
@@ -261,7 +261,7 @@ habilidades = [
     ("Bancos de Dados", "MySQL, SQL Server, SQLite e MongoDB — modelagem e otimização de consultas"),
     ("Dados &amp; Documentos", "Power BI, Excel avançado (VBA), geração de PDF, Word e Excel com Python"),
     ("Desenvolvimento Web", "HTML, CSS, Sass, Bootstrap, React, Angular"),
-    ("DevOps &amp; Cloud", "Git, GitHub, deploy de aplicações, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
+    ("DevOps &amp; Cloud", "Git e GitHub (controle de versão, branches, pull requests), deploy de aplicações, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
 ]
 t = Table(
     [[Paragraph(cat, hab_cat_st), Paragraph(desc, bullet_st)] for cat, desc in habilidades],
@@ -285,14 +285,15 @@ story.append(KeepTogether([
 # ---------------------------------------------------------------- cursos
 story += secao("Cursos e Certificações")
 cursos_esq = [
+    "Git e GitHub Completo — DankiCode (2026)",
     "Banco de Dados — DankiCode (2026)",
-    "Automação Robótica de Processos (RPA) — DankiCode (2026)",
+    "Automação de Processos (RPA) — DankiCode (2026)",
     "C# — DankiCode (2026)",
     "Node.js — DankiCode (2026)",
     "Inteligência Artificial — DankiCode (2026)",
-    "DevOps Essential — DankiCode (2026)",
 ]
 cursos_dir = [
+    "DevOps Essential — DankiCode (2026)",
     "Python Completo — DankiCode (2025)",
     "Webmaster Front-End Completo — DankiCode (2025)",
     "React Native — DankiCode (2025)",
@@ -314,7 +315,11 @@ story.append(t)
 
 # ---------------------------------------------------------------- idiomas e voluntariado
 story += secao("Idiomas e Atividades Voluntárias")
-story.append(Paragraph("<b>Idiomas:</b> Português — nativo &nbsp;·&nbsp; Inglês — intermediário", corpo_st))
+story.append(Paragraph(
+    "<b>Idiomas:</b> Português — nativo &nbsp;·&nbsp; Espanhol — intermediário &nbsp;·&nbsp; "
+    "Inglês — intermediário",
+    corpo_st,
+))
 story.append(Spacer(1, 3))
 story.append(Paragraph(
     "Escoteiro voluntário há 12 anos — atuação contínua em liderança de equipes, organização de atividades e "

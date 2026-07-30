@@ -248,7 +248,7 @@ for titulo, desc, tech in projetos:
         Paragraph(titulo, funcao_st),
         Paragraph(desc, bullet_st),
         Paragraph(tech, nota_st),
-        Spacer(1, 5),
+        Spacer(1, 3),
     ]))
 
 # ---------------------------------------------------------------- habilidades
@@ -262,7 +262,7 @@ habilidades = [
     ("Databases", "MySQL, SQL Server, SQLite and MongoDB — data modeling and query optimization"),
     ("Data &amp; Documents", "Power BI, advanced Excel (VBA), PDF, Word and Excel generation with Python"),
     ("Web Development", "HTML, CSS, Sass, Bootstrap, React, Angular"),
-    ("DevOps &amp; Cloud", "Git, GitHub, application deployment, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
+    ("DevOps &amp; Cloud", "Git and GitHub (version control, branching, pull requests), application deployment, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
 ]
 t = Table(
     [[Paragraph(cat, hab_cat_st), Paragraph(desc, bullet_st)] for cat, desc in habilidades],
@@ -286,14 +286,15 @@ story.append(KeepTogether([
 # ---------------------------------------------------------------- cursos
 story += secao("Courses & Certifications")
 cursos_esq = [
+    "Complete Git and GitHub — DankiCode (2026)",
     "Databases — DankiCode (2026)",
     "Robotic Process Automation (RPA) — DankiCode (2026)",
     "C# — DankiCode (2026)",
     "Node.js — DankiCode (2026)",
     "Artificial Intelligence — DankiCode (2026)",
-    "DevOps Essential — DankiCode (2026)",
 ]
 cursos_dir = [
+    "DevOps Essential — DankiCode (2026)",
     "Complete Python — DankiCode (2025)",
     "Complete Front-End Webmaster — DankiCode (2025)",
     "React Native — DankiCode (2025)",
@@ -315,7 +316,11 @@ story.append(t)
 
 # ---------------------------------------------------------------- idiomas e voluntariado
 story += secao("Languages & Volunteer Work")
-story.append(Paragraph("<b>Languages:</b> Portuguese — native &nbsp;·&nbsp; English — intermediate", corpo_st))
+story.append(Paragraph(
+    "<b>Languages:</b> Portuguese — native &nbsp;·&nbsp; Spanish — intermediate &nbsp;·&nbsp; "
+    "English — intermediate",
+    corpo_st,
+))
 story.append(Spacer(1, 3))
 story.append(Paragraph(
     "Volunteer scout for 12 years — ongoing work in team leadership, activity organization and youth "
