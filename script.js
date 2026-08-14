@@ -903,6 +903,82 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // =============================
+    // CARROSSEL DE LOGOS DOS CLIENTES
+    // =============================
+
+    const carrossel = document.querySelector(".clientes-marquee");
+    const trilho = carrossel ? carrossel.querySelector(".clientes-trilho") : null;
+
+    if (trilho && !reduzirMovimento) {
+
+        // velocidade constante: a duração da volta acompanha a largura do trilho
+        const VELOCIDADE = 55;
+
+        const modelo = Array.from(trilho.children).map(el => el.cloneNode(true));
+
+        function montarCarrossel() {
+
+            // volta ao grupo original para medir a largura real de uma rodada
+            carrossel.classList.remove("clientes-pronto");
+            trilho.replaceChildren(...modelo.map(el => el.cloneNode(true)));
+
+            // mede em linha única: parado, o trilho quebra linha e ocuparia
+            // a largura do container em vez da largura dos logos
+            trilho.style.flexWrap = "nowrap";
+            trilho.style.width = "max-content";
+
+            const larguraGrupo = trilho.scrollWidth;
+
+            trilho.style.flexWrap = "";
+            trilho.style.width = "";
+
+            if (!larguraGrupo) return;
+
+            // a metade do trilho precisa ser mais larga que a área visível,
+            // senão sobra espaço vazio no fim de cada volta
+            const copias = Math.max(2, Math.ceil(carrossel.offsetWidth / larguraGrupo) + 1);
+
+            const itens = [];
+
+            // duas metades idênticas: a animação desloca 50% e reinicia sem emenda
+            for (let metade = 0; metade < 2; metade++) {
+                for (let c = 0; c < copias; c++) {
+                    modelo.forEach(el => {
+                        const copia = el.cloneNode(true);
+                        // leitores de tela leem a lista de clientes uma única vez
+                        if (metade > 0 || c > 0) copia.setAttribute("aria-hidden", "true");
+                        itens.push(copia);
+                    });
+                }
+            }
+
+            trilho.replaceChildren(...itens);
+            trilho.style.setProperty("--duracao", (larguraGrupo * copias / VELOCIDADE).toFixed(1) + "s");
+            carrossel.classList.add("clientes-pronto");
+        }
+
+        montarCarrossel();
+
+        let aguardandoCarrossel;
+
+        window.addEventListener("resize", () => {
+            clearTimeout(aguardandoCarrossel);
+            aguardandoCarrossel = setTimeout(montarCarrossel, 250);
+        });
+
+        // fora da tela a animação para: não adianta gastar bateria rodando
+        const observadorCarrossel = new IntersectionObserver((entradas) => {
+
+            entradas.forEach(entrada => {
+                carrossel.classList.toggle("clientes-pausado", !entrada.isIntersecting);
+            });
+
+        }, { threshold: 0 });
+
+        observadorCarrossel.observe(carrossel);
+    }
+
+    // =============================
     // MODAL DE DOWNLOAD DO CURRÍCULO
     // (escolha do idioma do PDF)
     // =============================

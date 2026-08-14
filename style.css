@@ -105,7 +105,7 @@ section .container {
 
 .menu {
     display: flex;
-    gap: 50px;
+    gap: clamp(22px, 2.4vw, 46px);
     list-style: none;
 }
 
@@ -271,7 +271,9 @@ footer {
 /* RESPONSIVO */
 /* =============================== */
 
-@media (max-width: 768px) {
+/* o menu vira hambúrguer já no tablet: os sete itens não cabem em uma linha */
+
+@media (max-width: 940px) {
 
 .logo {
     order: 1;
@@ -325,6 +327,10 @@ footer {
     font-weight: bold;
     display: inline-block;
 }
+
+}
+
+@media (max-width: 768px) {
 
 .foto-perfil {
     width: 150px;
@@ -1639,6 +1645,154 @@ body.modal-aberto {
 
     .modal-caixa {
         animation: none;
+    }
+
+}
+
+/* ============================= */
+/* CARROSSEL DE CLIENTES */
+/* ============================= */
+
+.clientes-chamada {
+    color: #aab4c0;
+    margin-bottom: 10px;
+}
+
+.clientes-marquee {
+    --altura-slot: 96px;
+    position: relative;
+    margin-top: 35px;
+    overflow: hidden;
+}
+
+/* estado inicial (e sem JS): logos parados e centralizados */
+.clientes-trilho {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+/* o JS monta as cópias do trilho e só então libera a animação */
+.clientes-marquee.clientes-pronto {
+    /* as pontas somem em degradê, dando a sensação de fluxo contínuo */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.clientes-marquee.clientes-pronto .clientes-trilho {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    animation: correrLogos var(--duracao, 32s) linear infinite;
+    will-change: transform;
+}
+
+/* a segunda metade do trilho é cópia exata da primeira: ao deslocar 50%
+   o quadro final é idêntico ao inicial e o loop não tem emenda */
+@keyframes correrLogos {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+}
+
+.clientes-marquee:hover .clientes-trilho,
+.clientes-marquee.clientes-pausado .clientes-trilho {
+    animation-play-state: paused;
+}
+
+.cliente-logo {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(150px, 15vw, 190px);
+    height: var(--altura-slot);
+}
+
+.cliente-logo img {
+    max-width: 88%;
+    max-height: calc(var(--altura-slot) * var(--fator, .8));
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: .85;
+    filter: drop-shadow(0 0 6px rgba(0, 195, 255, .12));
+    transition: opacity .3s ease, filter .3s ease, transform .3s ease;
+}
+
+.cliente-logo:hover img {
+    opacity: 1;
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 14px rgba(0, 195, 255, .55));
+}
+
+/* cada marca tem proporção diferente: o fator iguala o peso visual */
+.cliente-plenna { --fator: .84; }
+.cliente-estalk { --fator: .90; }
+.cliente-custodio { --fator: .78; }
+.cliente-miami { --fator: .97; }
+
+@media (max-width: 768px) {
+
+    .clientes-marquee {
+        --altura-slot: 74px;
+    }
+
+    .cliente-logo {
+        width: clamp(120px, 38vw, 170px);
+    }
+
+    .clientes-chamada {
+        text-align: center;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .clientes-trilho {
+        animation: none !important;
+    }
+
+}
+
+/* ============================= */
+/* NAVBAR EM TELAS INTERMEDIÁRIAS */
+/* (7 itens de menu não cabem com o espaçamento cheio) */
+/* ============================= */
+
+@media (min-width: 941px) and (max-width: 1300px) {
+
+    .navbar {
+        padding: 16px 22px;
+    }
+
+    .menu {
+        gap: 14px;
+    }
+
+    .menu li a {
+        font-size: .88rem;
+        padding: 6px 2px;
+    }
+
+    .navbar-acoes {
+        gap: 12px;
+    }
+
+    .lang-toggle {
+        gap: 8px;
+    }
+
+    .lang-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    .curriculo-download a {
+        padding: 7px 13px;
+        font-size: .9rem;
     }
 
 }
