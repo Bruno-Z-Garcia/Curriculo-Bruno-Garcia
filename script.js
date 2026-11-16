@@ -56,6 +56,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const PALAVRAS_TECH = [
             "RPA", "Python", "C#", "Playwright", "Selenium", "Power Automate",
             "Flask", t({ pt: "API REST", en: "REST API", es: "API REST" }), "MySQL", "SQL Server", "OpenAI", "Azure",
+            "PostgreSQL", "Docker", "CI/CD", "docker compose up",
+            t({ pt: "cibersegurança", en: "cybersecurity", es: "ciberseguridad" }),
             "bot.run()", "page.click()", "web scraping",
             t({ pt: "automação", en: "automation", es: "automatización" }),
             t({ pt: "robôs", en: "bots", es: "robots" }),
@@ -477,22 +479,30 @@ document.addEventListener("DOMContentLoaded", function () {
     // MENU MOBILE
     // =============================
 
-    window.toggleMenu = function () {
-        const aberto = document.getElementById("menu").classList.toggle("show");
-        const botao = document.querySelector(".menu-toggle");
-        if (botao) {
-            botao.setAttribute("aria-expanded", aberto);
-            botao.setAttribute("aria-label", aberto
-                ? t({ pt: "Fechar menu", en: "Close menu", es: "Cerrar menú" })
-                : t({ pt: "Abrir menu", en: "Open menu", es: "Abrir menú" }));
-        }
-    };
+    const menu = document.getElementById("menu");
+    const botaoMenu = document.querySelector(".menu-toggle");
+
+    function atualizarBotaoMenu(aberto) {
+        if (!botaoMenu) return;
+        botaoMenu.setAttribute("aria-expanded", aberto);
+        botaoMenu.setAttribute("aria-label", aberto
+            ? t({ pt: "Fechar menu", en: "Close menu", es: "Cerrar menú" })
+            : t({ pt: "Abrir menu", en: "Open menu", es: "Abrir menú" }));
+    }
+
+    // o clique é ligado aqui, e não por onclick no HTML: a Content-Security-Policy
+    // do site bloqueia qualquer manipulador de evento inline
+    if (menu && botaoMenu) {
+        botaoMenu.addEventListener("click", () => {
+            atualizarBotaoMenu(menu.classList.toggle("show"));
+        });
+    }
 
     document.querySelectorAll('.menu li a').forEach(link => {
         link.addEventListener('click', () => {
-            const menu = document.getElementById("menu");
             if (menu.classList.contains("show")) {
                 menu.classList.remove("show");
+                atualizarBotaoMenu(false);
             }
         });
     });
@@ -637,27 +647,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Playwright · Selenium · Power Automate",
                 "Python · C# · Flask",
                 "APIs REST · Integrações de Sistemas",
-                "IA aplicada · API OpenAI",
-                "MySQL · SQL Server",
-                "Cloud · Microsoft Azure · AWS"
+                "IA aplicada · OpenAI · Anthropic",
+                "PostgreSQL · MySQL · SQL Server",
+                "Docker · Linux · CI/CD",
+                "Cloud · Microsoft Azure · AWS",
+                "Cibersegurança · Pentest · Kali Linux"
             ],
             en: [
                 "RPA · Process Automation",
                 "Playwright · Selenium · Power Automate",
                 "Python · C# · Flask",
                 "REST APIs · System Integrations",
-                "Applied AI · OpenAI API",
-                "MySQL · SQL Server",
-                "Cloud · Microsoft Azure · AWS"
+                "Applied AI · OpenAI · Anthropic",
+                "PostgreSQL · MySQL · SQL Server",
+                "Docker · Linux · CI/CD",
+                "Cloud · Microsoft Azure · AWS",
+                "Cybersecurity · Pentesting · Kali Linux"
             ],
             es: [
                 "RPA · Automatización de Procesos",
                 "Playwright · Selenium · Power Automate",
                 "Python · C# · Flask",
                 "APIs REST · Integraciones de Sistemas",
-                "IA aplicada · API OpenAI",
-                "MySQL · SQL Server",
-                "Cloud · Microsoft Azure · AWS"
+                "IA aplicada · OpenAI · Anthropic",
+                "PostgreSQL · MySQL · SQL Server",
+                "Docker · Linux · CI/CD",
+                "Cloud · Microsoft Azure · AWS",
+                "Ciberseguridad · Pentest · Kali Linux"
             ]
         });
 

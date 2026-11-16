@@ -1338,6 +1338,15 @@ text-align:center;
 
 }
 
+/* alinha o ícone de localização com o texto (antes era style inline,
+   que a Content-Security-Policy do site não permite) */
+
+.contato-nota svg{
+
+vertical-align:-2px;
+
+}
+
 /* ============================= */
 /* AJUSTES RESPONSIVOS EXTRAS */
 /* ============================= */
@@ -1729,6 +1738,13 @@ body.modal-aberto {
 
 /* cada marca tem proporção diferente: o fator iguala o peso visual */
 .cliente-plenna { --fator: .84; }
+
+/* logotipo só de texto, bem mais largo que alto: ganha um slot maior,
+   senão a largura do slot padrão o deixaria minúsculo perto dos outros */
+.cliente-cargolift {
+    --fator: .36;
+    width: clamp(215px, 22vw, 265px);
+}
 .cliente-estalk { --fator: .90; }
 .cliente-custodio { --fator: .78; }
 .cliente-miami { --fator: .97; }
@@ -1741,6 +1757,10 @@ body.modal-aberto {
 
     .cliente-logo {
         width: clamp(120px, 38vw, 170px);
+    }
+
+    .cliente-cargolift {
+        width: clamp(170px, 52vw, 215px);
     }
 
     .clientes-chamada {

@@ -4,8 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Segurança: o GitHub Pages não permite cabeçalhos HTTP, então a política vai por meta.
+         Só carrega script, estilo e imagem do próprio site — nada inline nem de terceiros. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
     <title>Bruno Garcia | Desenvolvedor RPA</title>
-    <meta name="description" content="Bruno Garcia — Desenvolvedor RPA | Pleno, em Curitiba/PR. Automação de processos com Python, C#, Playwright, Selenium e Power Automate Desktop, integrações via APIs REST e IA aplicada a processos corporativos." />
+    <meta name="description" content="Bruno Garcia — Desenvolvedor RPA | Pleno, em Curitiba/PR. Automação de processos com Python, Playwright, Selenium e Flask, PostgreSQL, Docker e CI/CD, integrações via APIs REST, IA aplicada a processos corporativos e cibersegurança." />
     <meta name="theme-color" content="#0a0e14" />
     <link rel="canonical" href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/" />
     <link rel="alternate" hreflang="pt-BR" href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/" />
@@ -15,13 +21,13 @@
     <!-- Open Graph: preview ao compartilhar o link (LinkedIn, WhatsApp etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Bruno Garcia | Desenvolvedor RPA" />
-    <meta property="og:description" content="Desenvolvedor RPA | Pleno em Curitiba/PR. Automação de processos com Python, C#, Playwright, Selenium e Power Automate Desktop, APIs REST e IA aplicada a processos corporativos." />
+    <meta property="og:description" content="Desenvolvedor RPA | Pleno em Curitiba/PR. Automação de processos com Python, Playwright, Selenium e Flask, PostgreSQL, Docker e CI/CD, APIs REST, IA aplicada a processos corporativos e cibersegurança." />
     <meta property="og:url" content="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/" />
     <meta property="og:image" content="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/assets/Foto_perfil.jpg" />
     <meta property="og:locale" content="pt_BR" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Bruno Garcia | Desenvolvedor RPA" />
-    <meta name="twitter:description" content="Desenvolvedor RPA | Pleno em Curitiba/PR. Automação de processos com Python, C#, Playwright, Selenium e Power Automate Desktop, APIs REST e IA." />
+    <meta name="twitter:description" content="Desenvolvedor RPA | Pleno em Curitiba/PR. Automação de processos com Python, Playwright, Selenium e Flask, PostgreSQL, Docker, CI/CD, APIs REST e IA." />
     <meta name="twitter:image" content="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/assets/Foto_perfil.jpg" />
 
     <link rel="icon" type="image/png" href="favicon.png">
@@ -34,8 +40,6 @@
         "jobTitle": "Desenvolvedor RPA",
         "url": "https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/",
         "image": "https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/assets/Foto_perfil.jpg",
-        "email": "mailto:bg5306453@gmail.com",
-        "telephone": "+55 41 99847-6818",
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Curitiba",
@@ -44,13 +48,15 @@
         },
         "alumniOf": "UniCuritiba",
         "sameAs": [
-            "https://www.linkedin.com/in/bruno-garcia-b0013a254/",
+            "https://www.linkedin.com/in/bruno-garcia-dev-rpa/",
             "https://github.com/Bruno-Z-Garcia"
         ],
-        "knowsAbout": ["RPA", "Automação de Processos", "Python", "C#", "Playwright", "Selenium", "Power Automate", "APIs REST", "Inteligência Artificial", "MySQL", "SQL Server", "Microsoft Azure"]
+        "knowsAbout": ["RPA", "Automação de Processos", "Python", "C#", "Playwright", "Selenium", "Power Automate", "Flask", "APIs REST", "Inteligência Artificial", "PostgreSQL", "MySQL", "SQL Server", "Docker", "CI/CD", "Microsoft Azure", "Cibersegurança"]
     }
     </script>
     <link rel="stylesheet" href="style.css" />
+    <!-- script inline liberado por hash na Content-Security-Policy:
+         se mudar aqui, recalcule o sha256 lá -->
     <script>document.documentElement.classList.add("js");</script>
 
 </head>
@@ -63,17 +69,17 @@
     <div id="barra-progresso" aria-hidden="true"></div>
     <nav class="navbar">
     <div class="logo">Bruno Garcia</div>
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
     <ul class="menu" id="menu">
             <li><a href="#sobre">Sobre Mim</a></li>
             <li><a href="#habilidades">Habilidades</a></li>
             <li><a href="#clientes">Clientes</a></li>
-            <li><a href="#projetos">Portfólio</a></li>
             <li><a href="#experiencias">Experiências</a></li>
             <li><a href="#formacao">Formação</a></li>
+            <li><a href="#projetos">Portfólio</a></li>
             <li><a href="#contato">Contato</a></li>
             <li class="mobile-download">
-        <a href="assets/Bruno_Garcia_Curriculo.pdf" download target="_blank">Currículo</a>
+        <a href="assets/Bruno_Garcia_Curriculo.pdf" download target="_blank" rel="noopener noreferrer">Currículo</a>
     </li>
     </ul>
     <div class="navbar-acoes">
@@ -89,7 +95,7 @@
             </a>
         </div>
         <div class="curriculo-download desktop-only">
-            <a href="assets/Bruno_Garcia_Curriculo.pdf" download target="_blank">Currículo</a>
+            <a href="assets/Bruno_Garcia_Curriculo.pdf" download target="_blank" rel="noopener noreferrer">Currículo</a>
         </div>
     </div>
     </nav>
@@ -100,10 +106,10 @@
         <p class="subtitulo">Desenvolvedor RPA | Pleno</p>
         <p class="typewriter-linha"><span id="typewriter"></span><span class="cursor">|</span></p>
         <div class="social-links">
-            <a href="https://github.com/Bruno-Z-Garcia" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+            <a href="https://github.com/Bruno-Z-Garcia" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             </a>
-            <a href="https://www.linkedin.com/in/bruno-garcia-b0013a254/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/bruno-garcia-dev-rpa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
             </a>
             <a href="mailto:bg5306453@gmail.com" aria-label="Email" title="Email">
@@ -154,9 +160,18 @@
         <br>
 
         <p>
-            Hoje desenvolvo robôs e sistemas que automatizam processos jurídicos, administrativos e de comércio
-            exterior — atuando de ponta a ponta: levantamento de requisitos, arquitetura da solução, desenvolvimento,
-            implantação e sustentação em produção.
+            Atuo de ponta a ponta e com autonomia: converso com a área de negócio, mapeio o processo, defino a
+            arquitetura da solução, desenvolvo, implanto e sustento em produção. Antes de escrever código, procuro
+            entender o processo com quem faz — e o que entrego é automação testada, documentada e monitorada,
+            que sobrevive à rotina real da operação.
+        </p>
+
+        <br>
+
+        <p>
+            Já automatizei processos jurídicos, administrativos e de comércio exterior, e hoje aplico essa bagagem
+            a processos logísticos na Cargolift — do robô ao painel que a área usa no dia a dia, da integração
+            entre sistemas ao deploy em produção.
         </p>
 
         <br>
@@ -164,14 +179,24 @@
         <p>O que faço no dia a dia:</p>
 
         <ul class="sobre-lista">
-            <li>Robôs de automação (RPA) com <strong>Python, C#, Playwright, Selenium e Power Automate Desktop</strong></li>
+            <li>Robôs de automação (RPA) com <strong>Python, Playwright e Selenium</strong>, além de C# e Power Automate Desktop</li>
+            <li>Painéis e aplicações web em Python (Flask), com PostgreSQL, SQL Server e MySQL</li>
+            <li>Integrações entre sistemas e APIs REST: TMS, ERP Protheus e sistemas jurídicos como CPJ, XJUS e Preâmbulo</li>
             <li>Automação de documentos: geração e processamento de PDF e Word, extração e tratamento de dados</li>
-            <li>Integrações entre sistemas via APIs REST, incluindo sistemas jurídicos como CPJ, XJUS e Preâmbulo</li>
-            <li>Aplicações web e backend em Python (Flask), com MySQL e SQL Server</li>
-            <li>Inteligência Artificial aplicada a processos corporativos (API OpenAI)</li>
+            <li>Build, deploy e sustentação em produção com Docker, Linux e CI/CD (GitHub Actions e OneDev)</li>
+            <li>Segurança nas automações: autenticação em dois fatores, cofre de credenciais e acesso por perfil</li>
+            <li>Inteligência Artificial aplicada a processos corporativos (APIs OpenAI e Anthropic)</li>
             <li>Dashboards e indicadores (KPIs) para acompanhamento operacional</li>
-            <li>Deploy, servidores e ambientes em cloud (Microsoft Azure)</li>
+            <li>Servidores e ambientes em cloud (Microsoft Azure)</li>
         </ul>
+
+        <br>
+
+        <p>
+            Também tenho conhecimento em cibersegurança e testes de intrusão (pentest), praticados em
+            laboratório próprio com Kali Linux, e aplico esse olhar no que desenvolvo: autenticação em dois
+            fatores nos robôs, revisão de segurança das aplicações e esteira de DevSecOps.
+        </p>
 
         <br>
 
@@ -192,13 +217,7 @@
 
         <p>
             Formado em Gestão da Tecnologia da Informação pela UniCuritiba, mantenho especialização contínua em
-            RPA (UiPath e Automate), bancos de dados e versionamento com Git e GitHub.
-        </p>
-
-        <br>
-
-        <p>
-            Aberto a oportunidades em RPA, automação inteligente e integrações entre sistemas.
+            RPA (UiPath e Automate), cibersegurança, bancos de dados e versionamento com Git e GitHub.
         </p>
 
     </div>
@@ -219,6 +238,8 @@
           <span>Power Automate Desktop</span>
           <span>Web Scraping</span>
           <span>Orquestração de robôs</span>
+          <span>BotCity</span>
+          <span>n8n</span>
         </div>
       </div>
 
@@ -246,6 +267,8 @@
           <span>Node.js</span>
           <span>Express</span>
           <span>Integração de sistemas</span>
+          <span>Microsoft Graph · Entra ID</span>
+          <span>Testes automatizados (pytest)</span>
         </div>
       </div>
 
@@ -254,6 +277,7 @@
         <p>IA aplicada a automações e processos corporativos.</p>
         <div class="tech">
           <span>API OpenAI</span>
+          <span>API Anthropic</span>
           <span>Automação com IA</span>
           <span>Geração de documentos</span>
           <span>Aprendizado de Máquina</span>
@@ -264,6 +288,7 @@
         <h3>Bancos de Dados</h3>
         <p>Modelagem de dados e otimização de consultas.</p>
         <div class="tech">
+          <span>PostgreSQL</span>
           <span>MySQL</span>
           <span>SQL Server</span>
           <span>SQLite</span>
@@ -301,10 +326,32 @@
         <div class="tech">
           <span>Git · GitHub</span>
           <span>Controle de versão · Branches · Pull Requests</span>
+          <span>Docker</span>
+          <span>Linux</span>
+          <span>CI/CD · GitHub Actions · OneDev</span>
           <span>Deploy de aplicações</span>
           <span>Microsoft Azure</span>
           <span>AWS (EC2 · RDS · S3)</span>
           <span>NGINX · PM2</span>
+        </div>
+      </div>
+
+      <div class="projeto-card">
+        <h3>Cibersegurança</h3>
+        <p>Segurança ofensiva praticada em laboratório próprio e segurança aplicada nas automações que entrego.</p>
+        <div class="tech">
+          <span>Pentest (testes de intrusão)</span>
+          <span>Kali Linux</span>
+          <span>Nmap</span>
+          <span>Burp Suite</span>
+          <span>Metasploit</span>
+          <span>sqlmap · Hydra</span>
+          <span>Gobuster · ffuf</span>
+          <span>Netcat · LinPEAS</span>
+          <span>Wireshark</span>
+          <span>DevSecOps</span>
+          <span>Autenticação em dois fatores (2FA)</span>
+          <span>Cofre de credenciais · Acesso por perfil</span>
         </div>
       </div>
 
@@ -322,6 +369,10 @@
 
 <div class="clientes-marquee">
 <div class="clientes-trilho">
+
+<div class="cliente-logo cliente-cargolift">
+<img src="assets/Clientes/logo-cargolift.svg" alt="Cargolift Logística" title="Cargolift Logística" width="300" height="39" loading="lazy" />
+</div>
 
 <div class="cliente-logo cliente-plenna">
 <img src="assets/Clientes/logo-plenna.png" alt="Plenna Comércio Exterior" title="Plenna Comércio Exterior" width="188" height="191" loading="lazy" />
@@ -344,12 +395,502 @@
 
 </div>
 </section>
+<section id="experiencias" class="reveal">
+<div class="container">
+
+<h2>Experiências Profissionais</h2>
+
+<div class="timeline">
+
+<!-- CARGOLIFT -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="timeline-content">
+
+<strong>Cargolift Logística SA</strong><br>
+
+<strong>Analista de Desenvolvimento de Sistemas Pleno</strong><br>
+
+<em>
+Set/2026 – Atual •
+<span class="duracao" data-inicio="2026-09"></span>
+</em>
+
+<p>
+Faço parte do CDI (Centro de Desenvolvimento e Inovação), a equipe que desenvolve e sustenta as automações (RPA),
+os painéis e as integrações usados pelas áreas da empresa. Trabalho principalmente com
+<strong>Python, Playwright, Flask, PostgreSQL e Docker</strong>, do mapeamento da regra junto com a área
+ao robô testado e em produção.
+</p>
+
+<ul>
+<li>Desenvolvimento de robôs de automação (RPA) para a operação, o fiscal, a controladoria e o RH, com Python, Playwright e integrações via REST.</li>
+<li>Sustentação dos robôs em produção: monitoramento, correções e análise de causa raiz dos casos trazidos pelas áreas.</li>
+<li>Orquestrador de automações: projeto e desenvolvo a central própria para cadastrar, agendar, executar e acompanhar os robôs, com logs em tempo real e controle de acesso por perfil.</li>
+<li>Painéis web em Flask para as áreas operarem e acompanharem as automações, com dashboards, perfis de acesso e auditoria.</li>
+<li>CI/CD, infraestrutura e segurança: build e deploy com Docker, servidores Linux, autenticação em dois fatores e esteira de DevSecOps.</li>
+</ul>
+
+</div>
+</div>
+
+<!-- PLENNACOMEX -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="timeline-content">
+
+<strong>PLENNA COMERCIO EXTERIOR LTDA</strong><br>
+
+<strong>Desenvolvedor RPA | Pleno · Autônomo</strong><br>
+
+<em>
+Abr/2026 – Atual •
+<span class="duracao" data-inicio="2026-04"></span>
+</em>
+
+<p>
+Atuo na Plenna desenvolvendo automações (RPA) para processos de comércio exterior e rotinas administrativas,
+utilizando <strong>Python, C#, Playwright e Selenium</strong>, além de sistemas internos e sites.
+Também sou responsável pela infraestrutura que sustenta os robôs e aplicações: servidores, deploy,
+migração de sistemas e dados e gerenciamento de ambientes em cloud (Microsoft Azure e ecossistema Microsoft) —
+cuidando das soluções de ponta a ponta, do desenvolvimento à sustentação.
+</p>
+
+<ul>
+<li>Desenvolvimento de robôs de automação (RPA) para otimização de processos operacionais e administrativos.</li>
+<li>Automação da geração e do processamento de documentos, extração e tratamento de dados.</li>
+<li>Criação e manutenção de sistemas internos, aplicações web e sites.</li>
+<li>Integração entre sistemas por meio de APIs e serviços externos.</li>
+<li>Deploy, publicação e sustentação de robôs e aplicações em ambiente produtivo.</li>
+<li>Gerenciamento de servidores e migração de sistemas, dados e serviços entre ambientes.</li>
+<li>Gestão de ambientes em cloud (Microsoft Azure e ecossistema Microsoft).</li>
+</ul>
+
+</div>
+</div>
+
+<!-- ESTALK -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="timeline-content">
+
+<strong>Estalk Advogados</strong><br>
+<em>
+Jul/2024 – Set/2026 •
+<span class="duracao" data-inicio="2024-07" data-fim="2026-09"></span>
+</em>
+
+<br><br>
+
+<strong>Desenvolvedor RPA | Pleno</strong><br>
+<em>
+Fev/2026 – Set/2026 •
+<span class="duracao" data-inicio="2026-02" data-fim="2026-09"></span>
+</em>
+
+<p>
+Atuei no desenvolvimento de soluções de RPA, automação de processos e sistemas internos, sendo responsável por
+todo o ciclo de desenvolvimento — do levantamento de requisitos e arquitetura da solução até a implantação
+e manutenção em produção.
+</p>
+
+<p>
+Desenvolvi robôs e aplicações utilizando <strong>Python, C#, Power Automate Desktop, Selenium, Playwright e
+Inteligência Artificial</strong>, automatizando processos jurídicos e administrativos, reduzindo atividades manuais,
+aumentando a produtividade e garantindo maior confiabilidade nas operações. Também desenvolvi aplicações web e
+integrações entre sistemas utilizando Python (Flask), APIs REST e bancos de dados relacionais.
+</p>
+
+<ul>
+<li>Desenvolvimento de robôs de automação (RPA).</li>
+<li>Desenvolvimento de sistemas internos e aplicações web.</li>
+<li>Integração entre sistemas por meio de APIs, incluindo sistemas jurídicos como CPJ, XJUS e Preâmbulo.</li>
+<li>Automação da geração e do processamento de documentos (PDF e Word).</li>
+<li>Extração e tratamento automatizado de dados.</li>
+<li>Desenvolvimento de dashboards e indicadores (KPIs).</li>
+<li>Modelagem e otimização de bancos de dados.</li>
+<li>Aplicação de Inteligência Artificial (OpenAI) em processos corporativos.</li>
+<li>Implantação, manutenção e evolução contínua das soluções.</li>
+</ul>
+
+<br>
+
+<strong>Desenvolvedor RPA | Júnior</strong><br>
+<em>
+Jul/2024 – Fev/2026 •
+<span class="duracao" data-inicio="2024-07" data-fim="2026-02"></span>
+</em>
+
+<p>
+Atuei no desenvolvimento e na manutenção de soluções de RPA, automações de processos e sistemas internos,
+criando ferramentas voltadas à otimização de atividades operacionais e ao suporte das áreas jurídicas e administrativas.
+</p>
+
+<ul>
+<li>Criação de robôs utilizando Python, Selenium e Power Automate para automações web.</li>
+<li>Geração automática de documentos, tratamento de dados e integração de informações entre plataformas.</li>
+<li>Desenvolvimento backend com Python (Flask) e construção de interfaces web.</li>
+<li>Modelagem de banco de dados MySQL e integrações entre sistemas por meio de APIs.</li>
+<li>Atuação em todas as etapas: análise da necessidade, implementação, testes e manutenção.</li>
+</ul>
+
+</div>
+</div>
+
+<!-- TJPR -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="timeline-content">
+
+<strong>Tribunal de Justiça do Estado do Paraná</strong><br>
+
+<strong>Estagiário de TI</strong><br>
+
+<em>
+Mai/2023 – Jul/2024 •
+<span class="duracao" data-inicio="2023-05" data-fim="2024-07"></span>
+</em>
+
+<p>
+Atuei no suporte técnico e manutenção da infraestrutura de TI, auxiliando na manutenção de equipamentos e suporte aos usuários internos.
+</p>
+
+<ul>
+<li>Suporte técnico a usuários.</li>
+<li>Manutenção de computadores e periféricos.</li>
+<li>Gerenciamento de impressoras e dispositivos de rede.</li>
+<li>Configuração de ramais e telefonia corporativa.</li>
+</ul>
+
+</div>
+</div>
+
+
+<!-- SPACESET -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="timeline-content">
+
+<strong>SpaceSet</strong><br>
+
+<strong>Analista de TI</strong><br>
+
+<em>
+Ago/2021 – Set/2022 •
+<span class="duracao" data-inicio="2021-08" data-fim="2022-09"></span>
+</em>
+
+<p>
+Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de soluções tecnológicas para melhoria de processos internos.
+</p>
+
+<ul>
+<li>Suporte técnico e manutenção de sistemas.</li>
+<li>Gerenciamento de infraestrutura de TI.</li>
+<li>Administração de sistemas corporativos.</li>
+<li>Implementação de melhorias tecnológicas.</li>
+</ul>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+<section id="formacao" class="reveal">
+    <div class="container">
+
+        <h2>Formação Acadêmica</h2>
+
+        <ul>
+            <li>
+                <strong>Gestão da Tecnologia da Informação</strong><br>
+                UNICURITIBA<br>
+                <em>Concluído em 2025</em>
+            </li>
+        </ul>
+
+        <br>
+
+        <h2>Licenças e Certificados</h2>
+
+        <div class="cert-grid">
+
+            <div class="cert-card">
+                <h3>Curso de Git e GitHub Completo</h3>
+                <p class="cert-emissor">Danki Code · Jul/2026 · 2 horas</p>
+                <p class="cert-codigo">Credencial: 42005a71-df42-473b-aab7-4cec0ec08606</p>
+                <div class="tech">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>Controle de Versão</span>
+                    <span>Commit · Push · Pull · Fetch</span>
+                    <span>Branches · Checkout</span>
+                    <span>Pull Request · Merge</span>
+                    <span>Clone via HTTPS e SSH</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-git.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso Banco de Dados</h3>
+                <p class="cert-emissor">Danki Code · Jul/2026 · 5 horas</p>
+                <p class="cert-codigo">Credencial: 7ee5ddd1-fda8-4863-8262-545c04ed2e5c</p>
+                <div class="tech">
+                    <span>MySQL</span>
+                    <span>MongoDB</span>
+                    <span>Consultas SQL · Joins</span>
+                    <span>Modelagem Relacional</span>
+                    <span>NoSQL · Documentos</span>
+                    <span>Banco de Dados em AWS</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-banco-de-dados.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso de Automação Robótica de Processos (RPA)</h3>
+                <p class="cert-emissor">Danki Code · Jul/2026 · 25 horas</p>
+                <p class="cert-codigo">Credencial: 4dc14497-fb21-44af-a70f-7ba411acfe1a</p>
+                <div class="tech">
+                    <span>UiPath</span>
+                    <span>Automate</span>
+                    <span>Automação Web e GUI</span>
+                    <span>OCR</span>
+                    <span>Excel · CSV · PDF</span>
+                    <span>REFramework</span>
+                    <span>Tratativa de Erros</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-rpa.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso de C#</h3>
+                <p class="cert-emissor">Danki Code · Jul/2026 · 8 horas</p>
+                <p class="cert-codigo">Credencial: 7e5c980a-9ace-4cbd-9dc5-ff8165bc682c</p>
+                <div class="tech">
+                    <span>C#</span>
+                    <span>.NET</span>
+                    <span>Programação Orientada a Objetos</span>
+                    <span>Herança e Interfaces</span>
+                    <span>APIs</span>
+                    <span>Banco de Dados</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-csharp.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso Node.js</h3>
+                <p class="cert-emissor">Danki Code · Jun/2026 · 8 horas</p>
+                <p class="cert-codigo">Credencial: d6c04f46-6fe7-444a-8033-ae5cbac7cbbc</p>
+                <div class="tech">
+                    <span>Node.js</span>
+                    <span>Express</span>
+                    <span>MongoDB</span>
+                    <span>Socket.io</span>
+                    <span>Puppeteer · Web Scraping</span>
+                    <span>Deploy AWS · NGINX · PM2</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-nodejs.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso de Inteligência Artificial</h3>
+                <p class="cert-emissor">Danki Code · Jan/2026 · 7 horas</p>
+                <p class="cert-codigo">Credencial: d68cb5ea-331e-4b25-9771-94055cdbf3e1</p>
+                <div class="tech">
+                    <span>Aprendizado de Máquina</span>
+                    <span>Agentes Inteligentes</span>
+                    <span>Algoritmos de Busca</span>
+                    <span>KDD e Clustering</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-inteligencia-artificial.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso DevOps Essential</h3>
+                <p class="cert-emissor">Danki Code · Jan/2026 · 3 horas</p>
+                <p class="cert-codigo">Credencial: e5b26c47-640b-435b-b66d-e96073120807</p>
+                <div class="tech">
+                    <span>AWS</span>
+                    <span>EC2</span>
+                    <span>RDS</span>
+                    <span>S3</span>
+                    <span>Cloud Computing</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-devops.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso de Python Completo</h3>
+                <p class="cert-emissor">Danki Code · Dez/2025 · 28 horas</p>
+                <p class="cert-codigo">Credencial: 726f8c3d-04ba-409e-bc51-e8863cbb87e0</p>
+                <div class="tech">
+                    <span>Python</span>
+                    <span>Programação Orientada a Objetos</span>
+                    <span>Django</span>
+                    <span>Manipulação de Arquivos</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-python.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso Webmaster Front-End Completo</h3>
+                <p class="cert-emissor">Danki Code · Dez/2025 · 83 horas</p>
+                <p class="cert-codigo">Credencial: ad40cdad-b214-4e01-9cfd-eea959158992</p>
+                <div class="tech">
+                    <span>HTML5 · CSS3</span>
+                    <span>JavaScript ES6</span>
+                    <span>TypeScript</span>
+                    <span>React · Redux</span>
+                    <span>Angular</span>
+                    <span>Sass · Less</span>
+                    <span>Webpack · Gulp</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-front-end.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+            <div class="cert-card">
+                <h3>Curso React Native</h3>
+                <p class="cert-emissor">Danki Code · Nov/2025 · 2 horas</p>
+                <p class="cert-codigo">Credencial: be3c09b0-0854-4dc0-ac18-fb2a7e73cf61</p>
+                <div class="tech">
+                    <span>React Native</span>
+                    <span>Desenvolvimento Mobile</span>
+                    <span>Interface Mobile</span>
+                </div>
+                <div class="cert-botoes">
+                    <a href="assets/Certificados/curso-react-native.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
+                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener noreferrer" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
+                </div>
+            </div>
+
+        </div>
+
+        <br>
+
+        <h2>Outros Cursos</h2>
+
+        <ul>
+            <li>Microsoft Azure – Microsoft (<em>2022</em>)</li>
+            <li>Pacote Office 365 – Educavy (<em>2022</em>)</li>
+        </ul>
+
+    </div>
+</section>
 <section id="projetos" class="reveal">
 <div class="container">
 
 <h2>Projetos</h2>
 
 <div class="projetos-grid">
+
+<div class="projeto-card">
+<h3>Orquestrador CDI</h3>
+<p>
+Central das automações da Cargolift em um só lugar: catálogo de robôs, agendamentos, execuções com logs ao vivo, runners, cofre de credenciais, monitoramento dos servidores, projetos da equipe e os painéis de cada área — com controle de acesso por perfil e login Microsoft (Entra ID).
+</p>
+
+<div class="tech">
+<span>Python</span>
+<span>Flask</span>
+<span>PostgreSQL</span>
+<span>Docker</span>
+<span>Microsoft Entra ID</span>
+</div>
+</div>
+
+
+<div class="projeto-card">
+<h3>Robô de Emissão (TMS)</h3>
+<p>
+Reescrita completa do robô que faz a emissão no TMS para operações de e-commerce: gera e valida fretes, rateio, CT-e, CIOT e MDF-e, sempre pelo manifesto mais atrasado da fila. Trabalha com fila em PostgreSQL, roda em Docker e está em produção.
+</p>
+
+<div class="tech">
+<span>Python</span>
+<span>Playwright</span>
+<span>REST</span>
+<span>PostgreSQL</span>
+<span>Docker</span>
+</div>
+</div>
+
+
+<div class="projeto-card">
+<h3>Painel Central de Emissão</h3>
+<p>
+Painel da equipe de emissão refeito em Flask, HTML, CSS e JavaScript e ligado ao robô novo: fila em tempo real, dashboards, perfis de acesso, log de ações e guia do robô — trocando fluxos do n8n por código Python.
+</p>
+
+<div class="tech">
+<span>Flask</span>
+<span>JavaScript</span>
+<span>HTML · CSS</span>
+<span>Dashboards</span>
+</div>
+</div>
+
+
+<div class="projeto-card">
+<h3>Robôs de Consulta na Receita Federal</h3>
+<p>
+Dois robôs, cada um com o seu painel: situação do CPF para o RH (eSocial) e Simples Nacional por CNPJ para o Fiscal. A área envia a planilha pelo painel e recebe tudo preenchido, com alertas e resumo.
+</p>
+
+<div class="tech">
+<span>Python</span>
+<span>RPA</span>
+<span>Excel</span>
+<span>Painel web</span>
+</div>
+</div>
+
+
+<div class="projeto-card">
+<h3>Cadastro Automatizado de Motoristas (protótipo)</h3>
+<p>
+Proposta de solução interna para o cadastro de motoristas, transportadores e veículos, com leitura dos documentos por IA e validação na ANTT.
+</p>
+
+<div class="tech">
+<span>Protótipo</span>
+<span>IA</span>
+<span>ANTT</span>
+</div>
+</div>
+
 
 <div class="projeto-card">
 <h3>Robô de Extração de Tribunais</h3>
@@ -585,387 +1126,6 @@ Site institucional para a imobiliária Miami, com catálogo de imóveis, busca c
 </div>
 </div>
 </section>
-<section id="experiencias" class="reveal">
-<div class="container">
-
-<h2>Experiências Profissionais</h2>
-
-<div class="timeline">
-
-<!-- PLENNACOMEX -->
-<div class="timeline-item">
-<div class="timeline-dot"></div>
-
-<div class="timeline-content">
-
-<strong>PLENNA COMERCIO EXTERIOR LTDA</strong><br>
-
-<strong>Desenvolvedor RPA | Pleno</strong><br>
-
-<em>
-Abr/2026 – Atual •
-<span class="duracao" data-inicio="2026-04"></span>
-</em>
-
-<p>
-Atuo na Plenna desenvolvendo automações (RPA) para processos de comércio exterior e rotinas administrativas,
-utilizando <strong>Python, C#, Playwright e Selenium</strong>, além de sistemas internos e sites.
-Também sou responsável pela infraestrutura que sustenta os robôs e aplicações: servidores, deploy,
-migração de sistemas e dados e gerenciamento de ambientes em cloud (Microsoft Azure e ecossistema Microsoft) —
-cuidando das soluções de ponta a ponta, do desenvolvimento à sustentação.
-</p>
-
-<ul>
-<li>Desenvolvimento de robôs de automação (RPA) para otimização de processos operacionais e administrativos.</li>
-<li>Automação da geração e do processamento de documentos, extração e tratamento de dados.</li>
-<li>Criação e manutenção de sistemas internos, aplicações web e sites.</li>
-<li>Integração entre sistemas por meio de APIs e serviços externos.</li>
-<li>Deploy, publicação e sustentação de robôs e aplicações em ambiente produtivo.</li>
-<li>Gerenciamento de servidores e migração de sistemas, dados e serviços entre ambientes.</li>
-<li>Gestão de ambientes em cloud (Microsoft Azure e ecossistema Microsoft).</li>
-</ul>
-
-</div>
-</div>
-
-<!-- ESTALK -->
-<div class="timeline-item">
-<div class="timeline-dot"></div>
-
-<div class="timeline-content">
-
-<strong>Estalk Advogados</strong><br>
-<em>
-Jul/2024 – Atual • 
-<span class="duracao" data-inicio="2024-07"></span>
-</em>
-
-<br><br>
-
-<strong>Desenvolvedor RPA | Pleno</strong><br>
-<em>
-Fev/2026 – Atual •
-<span class="duracao" data-inicio="2026-02"></span>
-</em>
-
-<p>
-Atuo no desenvolvimento de soluções de RPA, automação de processos e sistemas internos, sendo responsável por
-todo o ciclo de desenvolvimento — do levantamento de requisitos e arquitetura da solução até a implantação
-e manutenção em produção.
-</p>
-
-<p>
-Desenvolvo robôs e aplicações utilizando <strong>Python, C#, Power Automate Desktop, Selenium, Playwright e
-Inteligência Artificial</strong>, automatizando processos jurídicos e administrativos, reduzindo atividades manuais,
-aumentando a produtividade e garantindo maior confiabilidade nas operações. Também desenvolvo aplicações web e
-integrações entre sistemas utilizando Python (Flask), APIs REST e bancos de dados relacionais.
-</p>
-
-<ul>
-<li>Desenvolvimento de robôs de automação (RPA).</li>
-<li>Desenvolvimento de sistemas internos e aplicações web.</li>
-<li>Integração entre sistemas por meio de APIs, incluindo sistemas jurídicos como CPJ, XJUS e Preâmbulo.</li>
-<li>Automação da geração e do processamento de documentos (PDF e Word).</li>
-<li>Extração e tratamento automatizado de dados.</li>
-<li>Desenvolvimento de dashboards e indicadores (KPIs).</li>
-<li>Modelagem e otimização de bancos de dados.</li>
-<li>Aplicação de Inteligência Artificial (OpenAI) em processos corporativos.</li>
-<li>Implantação, manutenção e evolução contínua das soluções.</li>
-</ul>
-
-<br>
-
-<strong>Desenvolvedor RPA | Júnior</strong><br>
-<em>
-Jul/2024 – Fev/2026 •
-<span class="duracao" data-inicio="2024-07" data-fim="2026-02"></span>
-</em>
-
-<p>
-Atuei no desenvolvimento e na manutenção de soluções de RPA, automações de processos e sistemas internos,
-criando ferramentas voltadas à otimização de atividades operacionais e ao suporte das áreas jurídicas e administrativas.
-</p>
-
-<ul>
-<li>Criação de robôs utilizando Python, Selenium e Power Automate para automações web.</li>
-<li>Geração automática de documentos, tratamento de dados e integração de informações entre plataformas.</li>
-<li>Desenvolvimento backend com Python (Flask) e construção de interfaces web.</li>
-<li>Modelagem de banco de dados MySQL e integrações entre sistemas por meio de APIs.</li>
-<li>Atuação em todas as etapas: análise da necessidade, implementação, testes e manutenção.</li>
-</ul>
-
-</div>
-</div>
-
-<!-- TJPR -->
-<div class="timeline-item">
-<div class="timeline-dot"></div>
-
-<div class="timeline-content">
-
-<strong>Tribunal de Justiça do Estado do Paraná</strong><br>
-
-<strong>Estagiário de TI</strong><br>
-
-<em>
-Mai/2023 – Jul/2024 •
-<span class="duracao" data-inicio="2023-05" data-fim="2024-07"></span>
-</em>
-
-<p>
-Atuei no suporte técnico e manutenção da infraestrutura de TI, auxiliando na manutenção de equipamentos e suporte aos usuários internos.
-</p>
-
-<ul>
-<li>Suporte técnico a usuários.</li>
-<li>Manutenção de computadores e periféricos.</li>
-<li>Gerenciamento de impressoras e dispositivos de rede.</li>
-<li>Configuração de ramais e telefonia corporativa.</li>
-</ul>
-
-</div>
-</div>
-
-
-<!-- SPACESET -->
-<div class="timeline-item">
-<div class="timeline-dot"></div>
-
-<div class="timeline-content">
-
-<strong>SpaceSet</strong><br>
-
-<strong>Analista de TI</strong><br>
-
-<em>
-Ago/2021 – Set/2022 •
-<span class="duracao" data-inicio="2021-08" data-fim="2022-09"></span>
-</em>
-
-<p>
-Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de soluções tecnológicas para melhoria de processos internos.
-</p>
-
-<ul>
-<li>Suporte técnico e manutenção de sistemas.</li>
-<li>Gerenciamento de infraestrutura de TI.</li>
-<li>Administração de sistemas corporativos.</li>
-<li>Implementação de melhorias tecnológicas.</li>
-</ul>
-
-</div>
-</div>
-
-</div>
-</div>
-</section>
-<section id="formacao" class="reveal">
-    <div class="container">
-
-        <h2>Formação Acadêmica</h2>
-
-        <ul>
-            <li>
-                <strong>Gestão da Tecnologia da Informação</strong><br>
-                UNICURITIBA<br>
-                <em>Concluído em 2025</em>
-            </li>
-        </ul>
-
-        <br>
-
-        <h2>Licenças e Certificados</h2>
-
-        <div class="cert-grid">
-
-            <div class="cert-card">
-                <h3>Curso de Git e GitHub Completo</h3>
-                <p class="cert-emissor">Danki Code · Jul/2026 · 2 horas</p>
-                <p class="cert-codigo">Credencial: 42005a71-df42-473b-aab7-4cec0ec08606</p>
-                <div class="tech">
-                    <span>Git</span>
-                    <span>GitHub</span>
-                    <span>Controle de Versão</span>
-                    <span>Commit · Push · Pull · Fetch</span>
-                    <span>Branches · Checkout</span>
-                    <span>Pull Request · Merge</span>
-                    <span>Clone via HTTPS e SSH</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-git.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso Banco de Dados</h3>
-                <p class="cert-emissor">Danki Code · Jul/2026 · 5 horas</p>
-                <p class="cert-codigo">Credencial: 7ee5ddd1-fda8-4863-8262-545c04ed2e5c</p>
-                <div class="tech">
-                    <span>MySQL</span>
-                    <span>MongoDB</span>
-                    <span>Consultas SQL · Joins</span>
-                    <span>Modelagem Relacional</span>
-                    <span>NoSQL · Documentos</span>
-                    <span>Banco de Dados em AWS</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-banco-de-dados.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso de Automação Robótica de Processos (RPA)</h3>
-                <p class="cert-emissor">Danki Code · Jul/2026 · 25 horas</p>
-                <p class="cert-codigo">Credencial: 4dc14497-fb21-44af-a70f-7ba411acfe1a</p>
-                <div class="tech">
-                    <span>UiPath</span>
-                    <span>Automate</span>
-                    <span>Automação Web e GUI</span>
-                    <span>OCR</span>
-                    <span>Excel · CSV · PDF</span>
-                    <span>REFramework</span>
-                    <span>Tratativa de Erros</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-rpa.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso de C#</h3>
-                <p class="cert-emissor">Danki Code · Jul/2026 · 8 horas</p>
-                <p class="cert-codigo">Credencial: 7e5c980a-9ace-4cbd-9dc5-ff8165bc682c</p>
-                <div class="tech">
-                    <span>C#</span>
-                    <span>.NET</span>
-                    <span>Programação Orientada a Objetos</span>
-                    <span>Herança e Interfaces</span>
-                    <span>APIs</span>
-                    <span>Banco de Dados</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-csharp.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso Node.js</h3>
-                <p class="cert-emissor">Danki Code · Jun/2026 · 8 horas</p>
-                <p class="cert-codigo">Credencial: d6c04f46-6fe7-444a-8033-ae5cbac7cbbc</p>
-                <div class="tech">
-                    <span>Node.js</span>
-                    <span>Express</span>
-                    <span>MongoDB</span>
-                    <span>Socket.io</span>
-                    <span>Puppeteer · Web Scraping</span>
-                    <span>Deploy AWS · NGINX · PM2</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-nodejs.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso de Inteligência Artificial</h3>
-                <p class="cert-emissor">Danki Code · Jan/2026 · 7 horas</p>
-                <p class="cert-codigo">Credencial: d68cb5ea-331e-4b25-9771-94055cdbf3e1</p>
-                <div class="tech">
-                    <span>Aprendizado de Máquina</span>
-                    <span>Agentes Inteligentes</span>
-                    <span>Algoritmos de Busca</span>
-                    <span>KDD e Clustering</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-inteligencia-artificial.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso DevOps Essential</h3>
-                <p class="cert-emissor">Danki Code · Jan/2026 · 3 horas</p>
-                <p class="cert-codigo">Credencial: e5b26c47-640b-435b-b66d-e96073120807</p>
-                <div class="tech">
-                    <span>AWS</span>
-                    <span>EC2</span>
-                    <span>RDS</span>
-                    <span>S3</span>
-                    <span>Cloud Computing</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-devops.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso de Python Completo</h3>
-                <p class="cert-emissor">Danki Code · Dez/2025 · 28 horas</p>
-                <p class="cert-codigo">Credencial: 726f8c3d-04ba-409e-bc51-e8863cbb87e0</p>
-                <div class="tech">
-                    <span>Python</span>
-                    <span>Programação Orientada a Objetos</span>
-                    <span>Django</span>
-                    <span>Manipulação de Arquivos</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-python.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso Webmaster Front-End Completo</h3>
-                <p class="cert-emissor">Danki Code · Dez/2025 · 83 horas</p>
-                <p class="cert-codigo">Credencial: ad40cdad-b214-4e01-9cfd-eea959158992</p>
-                <div class="tech">
-                    <span>HTML5 · CSS3</span>
-                    <span>JavaScript ES6</span>
-                    <span>TypeScript</span>
-                    <span>React · Redux</span>
-                    <span>Angular</span>
-                    <span>Sass · Less</span>
-                    <span>Webpack · Gulp</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-front-end.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-            <div class="cert-card">
-                <h3>Curso React Native</h3>
-                <p class="cert-emissor">Danki Code · Nov/2025 · 2 horas</p>
-                <p class="cert-codigo">Credencial: be3c09b0-0854-4dc0-ac18-fb2a7e73cf61</p>
-                <div class="tech">
-                    <span>React Native</span>
-                    <span>Desenvolvimento Mobile</span>
-                    <span>Interface Mobile</span>
-                </div>
-                <div class="cert-botoes">
-                    <a href="assets/Certificados/curso-react-native.pdf" download class="btn-cert btn-cert-download">⬇ Baixar PDF</a>
-                    <a href="https://cursos.dankicode.com/validate-certificate" target="_blank" rel="noopener" class="btn-cert btn-cert-validar">Exibir credencial ↗</a>
-                </div>
-            </div>
-
-        </div>
-
-        <br>
-
-        <h2>Outros Cursos</h2>
-
-        <ul>
-            <li>Microsoft Azure – Microsoft (<em>2022</em>)</li>
-            <li>Pacote Office 365 – Educavy (<em>2022</em>)</li>
-        </ul>
-
-    </div>
-</section>
 <section id="contato" class="reveal">
     <div class="container">
     <h2>Contato</h2>
@@ -979,19 +1139,19 @@ Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de s
             <p>bg5306453@gmail.com</p>
         </a>
 
-        <a class="contato-card" href="https://wa.me/5541998476818" target="_blank" rel="noopener">
+        <a class="contato-card" href="https://wa.me/5541998476818" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
             <h3>WhatsApp</h3>
             <p>(41) 9 9847-6818</p>
         </a>
 
-        <a class="contato-card" href="https://www.linkedin.com/in/bruno-garcia-b0013a254/" target="_blank" rel="noopener">
+        <a class="contato-card" href="https://www.linkedin.com/in/bruno-garcia-dev-rpa/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
             <h3>LinkedIn</h3>
             <p>Bruno Garcia</p>
         </a>
 
-        <a class="contato-card" href="https://github.com/Bruno-Z-Garcia" target="_blank" rel="noopener">
+        <a class="contato-card" href="https://github.com/Bruno-Z-Garcia" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
             <h3>GitHub</h3>
             <p>Bruno-Z-Garcia</p>
@@ -1000,7 +1160,7 @@ Atuei com suporte técnico, infraestrutura de TI e apoio ao desenvolvimento de s
     </div>
 
     <p class="contato-nota">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:-2px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
         Curitiba – PR, Brasil
     </p>
     </div>

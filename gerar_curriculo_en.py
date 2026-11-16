@@ -16,6 +16,7 @@ from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    CondPageBreak,
     HRFlowable,
     KeepTogether,
     ListFlowable,
@@ -58,7 +59,7 @@ LINHA = colors.HexColor("#c9d4de")
 nome_st = ParagraphStyle("nome", fontName=FB, fontSize=23, leading=27, textColor=ESCURO)
 cargo_st = ParagraphStyle("cargo", fontName=F, fontSize=11.5, leading=15, textColor=DESTAQUE, spaceBefore=2)
 contato_st = ParagraphStyle("contato", fontName=F, fontSize=9, leading=13, textColor=CINZA, spaceBefore=4)
-secao_st = ParagraphStyle("secao", fontName=FB, fontSize=11, leading=14, textColor=DESTAQUE, spaceBefore=9)
+secao_st = ParagraphStyle("secao", fontName=FB, fontSize=11, leading=14, textColor=DESTAQUE, spaceBefore=9, keepWithNext=True)
 empresa_st = ParagraphStyle("empresa", fontName=FB, fontSize=10.5, leading=13.5, textColor=ESCURO)
 funcao_st = ParagraphStyle("funcao", fontName=FB, fontSize=9.5, leading=12.5, textColor=DESTAQUE)
 data_st = ParagraphStyle("data", fontName=FI, fontSize=9, leading=12.5, textColor=CINZA, alignment=2)
@@ -69,10 +70,11 @@ hab_cat_st = ParagraphStyle("habcat", fontName=FB, fontSize=9.5, leading=12.3, t
 
 
 def secao(titulo):
-    return [
-        Paragraph(titulo.upper(), secao_st),
-        HRFlowable(width="100%", thickness=0.8, color=LINHA, spaceBefore=2, spaceAfter=6),
-    ]
+    # o título e a linha acompanham o conteúdo seguinte: assim nunca sobra
+    # um título de seção sozinho no fim da página
+    linha = HRFlowable(width="100%", thickness=0.8, color=LINHA, spaceBefore=2, spaceAfter=6)
+    linha.keepWithNext = True
+    return [Paragraph(titulo.upper(), secao_st), linha]
 
 
 def linha_empresa_data(empresa, data):
@@ -128,7 +130,7 @@ story.append(Paragraph(
     contato_st,
 ))
 story.append(Paragraph(
-    '<a href="https://www.linkedin.com/in/bruno-garcia-b0013a254/" color="#1f5fa8">linkedin.com/in/bruno-garcia-b0013a254</a> &nbsp;·&nbsp; '
+    '<a href="https://www.linkedin.com/in/bruno-garcia-dev-rpa/" color="#1f5fa8">linkedin.com/in/bruno-garcia-dev-rpa</a> &nbsp;·&nbsp; '
     '<a href="https://github.com/Bruno-Z-Garcia" color="#1f5fa8">github.com/Bruno-Z-Garcia</a> &nbsp;·&nbsp; '
     '<a href="https://bruno-z-garcia.github.io/Curriculo-Bruno-Garcia/index-en.html" color="#1f5fa8">bruno-z-garcia.github.io/Curriculo-Bruno-Garcia</a>',
     contato_st,
@@ -138,13 +140,12 @@ story.append(Paragraph(
 story += secao("Professional Summary")
 story.append(Paragraph(
     "RPA Developer with over 4 years of experience in technology and a degree in Information Technology "
-    "Management (UniCuritiba). Specialized in process automation with Python, C#, Selenium, Playwright and "
-    "Power Automate Desktop, working across the entire solution lifecycle — from requirements gathering and "
-    "architecture to deployment and production support. Experienced in system integrations through REST APIs, "
-    "automated document generation and processing (PDF and Word), data extraction and transformation, dashboards "
-    "and management indicators, Artificial Intelligence (OpenAI API) applied to business processes and relational "
-    "databases (MySQL and SQL Server). Track record of bots and systems that reduce manual work, increase "
-    "productivity and make operations more reliable.",
+    "Management (UniCuritiba). I work end to end and with autonomy: I talk to the business area, map the "
+    "process, define the architecture, build, deploy and support bots, web panels and integrations in "
+    "production. Specialized in process automation with Python, Playwright, Selenium and Flask, with "
+    "PostgreSQL, Docker and CI/CD. Experienced in REST API integrations, "
+    "document automation, dashboards and AI (OpenAI and Anthropic APIs) for logistics, legal and foreign "
+    "trade processes. Knowledge of cybersecurity and penetration testing, with my own Kali Linux lab.",
     corpo_st,
 ))
 
@@ -152,44 +153,48 @@ story.append(Paragraph(
 story += secao("Professional Experience")
 
 story.append(KeepTogether([
-    linha_empresa_data("Plenna Comércio Exterior — Curitiba, Brazil", "Apr/2026 – Present"),
-    linha_funcao_data("RPA Developer | Mid-level", ""),
+    linha_empresa_data("Cargolift Logística — Curitiba, Brazil", "Sep/2026 – Present"),
+    linha_funcao_data("Systems Development Analyst | Mid-level", ""),
     bullets([
-        "Development of automation bots (RPA) with Python, C#, Playwright and Selenium for foreign trade "
-        "processes and administrative routines.",
-        "Automation of document generation and processing, data extraction and transformation.",
-        "Creation and maintenance of internal systems, web applications and websites.",
-        "System integration through APIs and external services.",
-        "Deployment, publishing and support of bots and applications in production.",
-        "Server management, system and data migration and cloud management (Microsoft Azure).",
+        "At the CDI (Development and Innovation Center), I build automation bots (RPA) for operations, tax, controllership and HR, with Python, Playwright and REST integrations.",
+        "Production support of the bots: monitoring, fixes and root cause analysis of the cases raised by the departments.",
+        "Automation orchestrator: I design and build the in-house hub to register, schedule, run and monitor the bots, with real-time logs and role-based access control.",
+        "Web panels in Flask for the departments to operate and track the automations, with dashboards, access profiles and auditing.",
+        "CI/CD, infrastructure and security: build and deployment with Docker, Linux servers, two-factor authentication and a DevSecOps pipeline.",
     ]),
 ]))
 story.append(Spacer(1, 8))
 
 story.append(KeepTogether([
-    linha_empresa_data("Estalk Advogados (law firm) — Curitiba, Brazil", "Jul/2024 – Present"),
-    linha_funcao_data("RPA Developer | Mid-level", "Feb/2026 – Present"),
+    linha_empresa_data("Plenna Comércio Exterior — Curitiba, Brazil", "Apr/2026 – Present"),
+    linha_funcao_data("RPA Developer | Mid-level (freelance)", ""),
     bullets([
-        "Development of bots and applications with Python, C#, Power Automate Desktop, Selenium, Playwright "
-        "and Artificial Intelligence, automating legal and administrative processes.",
-        "Responsible for the entire solution lifecycle — from requirements gathering and architecture to "
-        "deployment and maintenance in production.",
-        "System integration through APIs, including legal systems (CPJ, XJUS and Preâmbulo).",
-        "Automated document generation and processing (PDF and Word) and data extraction and transformation.",
-        "Development of web applications with Python (Flask), REST APIs and relational databases.",
-        "Dashboards and indicators (KPIs), database modeling and optimization.",
-        "Artificial Intelligence (OpenAI API) applied to business processes.",
+        "Automation bots (RPA) with Python, C#, Playwright and Selenium for foreign trade processes and "
+        "administrative routines, with document generation and processing.",
+        "Internal systems, web applications and websites, API integrations, deployment and production support, "
+        "servers, system and data migration and cloud (Microsoft Azure).",
+    ]),
+]))
+story.append(Spacer(1, 8))
+
+story.append(KeepTogether([
+    linha_empresa_data("Estalk Advogados (law firm) — Curitiba, Brazil", "Jul/2024 – Sep/2026"),
+    linha_funcao_data("RPA Developer | Mid-level", "Feb/2026 – Sep/2026"),
+    bullets([
+        "Bots and applications with Python, C#, Power Automate Desktop, Selenium, Playwright and Artificial "
+        "Intelligence (OpenAI API), automating legal and administrative processes.",
+        "Responsible for the entire solution lifecycle: requirements, architecture, deployment and maintenance.",
+        "API integrations with legal systems (CPJ, XJUS and Preâmbulo) and document automation (PDF and Word).",
+        "Web applications with Python (Flask), REST APIs and relational databases; dashboards and indicators (KPIs).",
     ]),
 ]))
 story.append(Spacer(1, 5))
 story.append(KeepTogether([
     linha_funcao_data("RPA Developer | Junior", "Jul/2024 – Feb/2026"),
     bullets([
-        "Creation of bots with Python, Selenium and Power Automate: web automations, automatic document "
-        "generation, data processing and information integration across platforms.",
-        "Backend development with Python (Flask), web interfaces and MySQL database modeling.",
-        "System integrations through APIs.",
-        "Involvement in every stage: needs analysis, implementation, testing and maintenance.",
+        "Bots with Python, Selenium and Power Automate: web automations, automatic document generation, "
+        "data processing and information integration across platforms.",
+        "Backend with Python (Flask), web interfaces, MySQL database modeling and API integrations.",
     ]),
 ]))
 story.append(Spacer(1, 8))
@@ -198,8 +203,7 @@ story.append(KeepTogether([
     linha_empresa_data("Court of Justice of the State of Paraná (TJPR) — Curitiba, Brazil", "May/2023 – Jul/2024"),
     linha_funcao_data("IT Intern", ""),
     bullets([
-        "Technical support for users and maintenance of computers, peripherals and printers.",
-        "Infrastructure support: networks, switches, extensions and corporate telephony.",
+        "Technical support for users, equipment maintenance and infrastructure support (networks and telephony).",
     ]),
 ]))
 story.append(Spacer(1, 8))
@@ -208,40 +212,39 @@ story.append(KeepTogether([
     linha_empresa_data("SpaceSet — Curitiba, Brazil", "Aug/2021 – Sep/2022"),
     linha_funcao_data("IT Analyst", ""),
     bullets([
-        "Technical support, systems maintenance and IT infrastructure management.",
-        "Administration of corporate systems and implementation of technology improvements.",
+        "Technical support, administration of corporate systems and IT infrastructure management.",
     ]),
 ]))
 
 # ---------------------------------------------------------------- projetos
+# o título de projetos não pode ficar sozinho no fim da página:
+# se sobrar pouco espaço, a seção inteira começa na página seguinte
+story.append(CondPageBreak(3 * cm))
 story += secao("Featured Projects")
 
 projetos = [
+    ("CDI Orchestrator — Cargolift",
+     "The company's automation hub in one place: bot catalog, schedules, runs with live logs, runners, "
+     "credential vault, server monitoring and each department's panels, with role-based access control and "
+     "Microsoft sign-in (Entra ID).",
+     "Python · Flask · PostgreSQL · Docker · Microsoft Entra ID"),
+    ("Issuance Bot and Central Issuance Panel — Cargolift",
+     "Full rewrite of the bot that issues documents in the TMS for e-commerce operations — it generates and "
+     "validates freight, apportionment, CT-e, CIOT and MDF-e, always from the most overdue manifest in the "
+     "queue — and of the issuance team's panel, with a real-time queue, dashboards, access profiles and action log.",
+     "Python · Playwright · REST · Flask · PostgreSQL · Docker"),
     ("Court Data Extraction Bot",
      "Collects case files across Brazilian courts: downloads the records, filters documents and classifies every "
      "procedural update, producing structured JSON for the legal workflow. Architected as independent packages "
      "per court system (EPROC, e-SAJ, PJe and PROJUDI) and integrated with the CNJ DataJud API. Built as a team.",
      "Python · Playwright · DataJud API (CNJ) · RPA"),
-    ("Judicial Deposit Receipts Bot",
-     "Exports the collateral report from the legal system, resolves the company ID for each account and queries "
-     "the Judicial Deposit Withdrawal Receipt on the bank's portal, saving the PDFs and recording each status.",
-     "Python · Playwright · PDF · Excel"),
     ("Export Documentation Automation",
      "Bots for issuing DU-E (Brazilian Single Export Declaration), Certificates of Origin and Halal "
      "certification, filling the systems from tracking spreadsheets and filing the issued documents.",
      "Python · Playwright · RPA · Foreign Trade"),
-    ("Legal Automation (RPA)",
-     "Bots to automate legal tasks: issuing judicial release orders, generating court fee slips, judicial "
-     "calculations, initial pleadings and controllership routines.",
-     "Python · Selenium · Playwright · RPA"),
     ("Smart Legal Document Generator",
-     "System that analyzes case files (PDF and DOCX) and automatically drafts legal documents "
-     "with AI integration.",
+     "System that analyzes case files (PDF and DOCX) and automatically drafts legal documents with AI.",
      "Python · Flask · OpenAI"),
-    ("Legal Analysis System",
-     "Corporate web platform for the full management of legal analyses, with multiple user levels "
-     "(lawyers, supervisors and board members), automatic document generation and analytics dashboards.",
-     "Python · Flask · JavaScript · MySQL"),
 ]
 for titulo, desc, tech in projetos:
     story.append(KeepTogether([
@@ -255,14 +258,15 @@ for titulo, desc, tech in projetos:
 story += secao("Technical Skills")
 
 habilidades = [
-    ("Automation &amp; RPA", "Selenium, Playwright, Puppeteer, Power Automate Desktop, Web Scraping, bot orchestration"),
+    ("Automation &amp; RPA", "Playwright, Selenium, Puppeteer, Power Automate Desktop, BotCity, n8n, Web Scraping, bot orchestration"),
     ("Languages", "Python, C#, SQL, JavaScript, TypeScript, Java, VBA"),
-    ("Backend &amp; APIs", "Flask, Django, Node.js, Express, REST APIs, integrations between corporate systems"),
-    ("Artificial Intelligence", "Integration with AI APIs (OpenAI) applied to automations and business processes; machine learning fundamentals"),
-    ("Databases", "MySQL, SQL Server, SQLite and MongoDB — data modeling and query optimization"),
+    ("Backend &amp; APIs", "Flask, Django, Node.js, Express, REST APIs, Microsoft Graph, testing with pytest"),
+    ("Artificial Intelligence", "Integration with AI APIs (OpenAI and Anthropic) applied to automations and business processes; machine learning fundamentals"),
+    ("Databases", "PostgreSQL, MySQL, SQL Server, SQLite and MongoDB — modeling and optimization"),
     ("Data &amp; Documents", "Power BI, advanced Excel (VBA), PDF, Word and Excel generation with Python"),
     ("Web Development", "HTML, CSS, Sass, Bootstrap, React, Angular"),
-    ("DevOps &amp; Cloud", "Git and GitHub (version control, branching, pull requests), application deployment, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
+    ("DevOps &amp; Cloud", "Docker, Linux, Git and GitHub, CI/CD (GitHub Actions and OneDev), application deployment, Microsoft Azure, AWS (EC2, RDS, S3), NGINX, PM2"),
+    ("Cybersecurity", "Pentesting with Kali Linux (Nmap, Burp Suite, Metasploit, sqlmap, Hydra, Gobuster, ffuf, Netcat, LinPEAS and Wireshark); DevSecOps and 2FA"),
 ]
 t = Table(
     [[Paragraph(cat, hab_cat_st), Paragraph(desc, bullet_st)] for cat, desc in habilidades],
