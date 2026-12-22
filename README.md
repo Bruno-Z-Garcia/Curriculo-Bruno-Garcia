@@ -15,6 +15,7 @@ logos e os certificados.
 | `publicar.py` | gera os PDFs e copia tudo para a pasta do portal |
 | `assets/Certificados/` | os certificados em PDF |
 | `assets/Clientes/` | as logos |
+| `assets/Telas/` | as telas do portal e dos robôs, só com dados inventados |
 | `assets/Foto_perfil.jpg` | a foto |
 | `assets/banner-linkedin.png` | a capa do perfil no LinkedIn |
 | `index*.html`, `style.css` | o endereço antigo, no GitHub Pages: só leva para a página nova |

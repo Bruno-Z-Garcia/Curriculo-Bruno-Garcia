@@ -3,8 +3,8 @@
     .venv\\Scripts\\python publicar.py                 (o portal na pasta ao lado, ..\\ZARCIA)
     .venv\\Scripts\\python publicar.py <pasta do portal>
 
-O que faz: os três PDFs (gerar_pdf.py), a foto sem o fundo, as logos, a imagem de cada certificado e a cópia do
-curriculo.yaml. No portal, tudo cai em nucleo/curriculo.yaml e static/curriculo/. Depois é conferir no portal e subir
+O que faz: os três PDFs (gerar_pdf.py), a foto sem o fundo, as logos, as telas dos projetos, a imagem de cada
+certificado e a cópia do curriculo.yaml. No portal, tudo cai em nucleo/curriculo.yaml e static/curriculo/. Depois é conferir no portal e subir
 a versão dele: aqui nada vai ao ar.
 """
 
@@ -61,6 +61,9 @@ def publicar(portal):
     logos = {c["logo"] for c in cv["clientes"] if c.get("logo")} | {e["logo"] for e in cv["experiencias"] if e.get("logo")}
     for logo in sorted(logos):
         shutil.copyfile(ASSETS / "Clientes" / logo, pasta / logo)
+    (pasta / "telas").mkdir(exist_ok=True)
+    for tela in (t["arquivo"] for area in cv["projetos"] for t in area.get("telas", [])):
+        shutil.copyfile(ASSETS / "Telas" / tela, pasta / "telas" / tela)
     for curso in cv["certificados"]:
         origem = ASSETS / "Certificados" / curso["arquivo"]
         shutil.copyfile(origem, pasta / "certificados" / curso["arquivo"])

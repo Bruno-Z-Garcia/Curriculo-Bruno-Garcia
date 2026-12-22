@@ -34,9 +34,9 @@ mensagem:
   es: "¡Hola, Bruno! Vi tu currículum y me gustaría conversar."
 
 chamada:
-  pt: "Monto o robô, o painel que a equipe usa e o servidor onde tudo roda."
-  en: "I build the bot, the dashboard the team uses and the server it all runs on."
-  es: "Hago el robot, el panel que usa el equipo y el servidor donde todo corre."
+  pt: "Automatizo o trabalho repetitivo das empresas e crio os sistemas que as equipes usam no dia a dia."
+  en: "I automate companies' repetitive work and build the systems their teams use every day."
+  es: "Automatizo el trabajo repetitivo de las empresas y creo los sistemas que los equipos usan en el día a día."
 descricao:
   pt: "Currículo de Bruno Garcia, desenvolvedor pleno em Curitiba: automação de processos (RPA) com Python e Playwright, sistemas web com Flask e PostgreSQL, IA aplicada, Docker, Linux e cibersegurança."
   en: "Resume of Bruno Garcia, mid-level software developer in Curitiba, Brazil: process automation (RPA) with Python and Playwright, web systems with Flask and PostgreSQL, applied AI, Docker, Linux and cybersecurity."
@@ -177,6 +177,7 @@ experiencias:
       en: "Court of Justice of Paraná (TJPR)"
       es: "Tribunal de Justicia de Paraná (TJPR)"
     local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    logo: "logo-tjpr.png"
     cargos:
       - nome: {pt: "Estagiário de TI", en: "IT Intern", es: "Pasante de TI"}
         inicio: "2023-05"
@@ -188,6 +189,7 @@ experiencias:
 
   - empresa: "SpaceSet"
     local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    logo: "logo-spaceset.png"
     cargos:
       - nome: {pt: "Analista de TI", en: "IT Analyst", es: "Analista de TI"}
         inicio: "2021-08"
@@ -206,6 +208,16 @@ projetos:
       pt: "A minha marca: o portal, os sites, os robôs e os painéis que faço para os clientes dela."
       en: "My own brand: the portal, the websites, the bots and the dashboards I build for its clients."
       es: "Mi propia marca: el portal, los sitios, los robots y los paneles que hago para sus clientes."
+    # as telas da área (assets/Telas), sempre com dados inventados: as duas primeiras vão sob o nome dela, com a
+    # `legenda` embaixo, e a terceira, no fim da lista
+    telas:
+      - arquivo: "portal-servidor.webp"
+        nome: {pt: "O servidor em tempo real", en: "The server in real time", es: "El servidor en tiempo real"}
+      - arquivo: "portal-log.webp"
+        nome: {pt: "O log de uma tarefa", en: "A task's log", es: "El log de una tarea"}
+      - arquivo: "checkup-globo.webp"
+        nome: {pt: "O Check-up ao vivo: o globo, o radar e o que está online", en: "The live check-up: the globe, the radar and what is online", es: "El chequeo en vivo: el globo, el radar y lo que está en línea"}
+    legenda: {pt: "O portal por dentro: o servidor e o log de cada tarefa, com dados de exemplo", en: "Inside the portal: the server and each task's log, with sample data", es: "El portal por dentro: el servidor y el log de cada tarea, con datos de ejemplo"}
     itens:
       - nome: {pt: "Portal ZARCIA", en: "ZARCIA Portal", es: "Portal ZARCIA"}
         destaque: true
@@ -251,9 +263,9 @@ projetos:
         tecnologias: ["Flask", "JavaScript", "PostgreSQL", "SEO"]
       - nome: {pt: "Check-up automático", en: "Automatic check-up", es: "Chequeo automático"}
         texto:
-          pt: "De hora em hora um robô confere sites, certificados, e-mails e os outros robôs, e um painel mostra o que está em ordem e o que precisa de atenção."
-          en: "Every hour a bot checks websites, certificates, email and the other bots, and a dashboard shows what is fine and what needs attention."
-          es: "Cada hora un robot revisa sitios, certificados, correos y los demás robots, y un panel muestra lo que está en orden y lo que necesita atención."
+          pt: "De hora em hora um robô confere se está tudo no ar: sites, certificados, e-mails, o servidor e os outros robôs, pelo log de cada um. O painel mostra ao vivo, num globo com radar, o que está online e o que precisa de atenção."
+          en: "Every hour a bot checks that everything is online: websites, certificates, email, the server and the other bots, through each one's log. The dashboard shows it live, on a globe with a radar: what is online and what needs attention."
+          es: "Cada hora un robot verifica que todo esté en línea: sitios, certificados, correos, el servidor y los demás robots, por el log de cada uno. El panel muestra en vivo, en un globo con radar, lo que está en línea y lo que necesita atención."
         tecnologias: ["Python", "Flask", "Microsoft Graph", "DNS"]
 
   - chave: "logistica"
@@ -296,6 +308,14 @@ projetos:
   - chave: "comex"
     nome: {pt: "Comércio exterior", en: "Foreign trade", es: "Comercio exterior"}
     texto: {pt: "Na Plenna.", en: "At Plenna.", es: "En Plenna."}
+    telas:
+      - arquivo: "robo-due.webp"
+        nome: {pt: "Emissão de DU-E", en: "DU-E (export declaration) issuance", es: "Emisión de DU-E"}
+      - arquivo: "robo-halal.webp"
+        nome: {pt: "Emissão de certificados Halal", en: "Halal certificate issuance", es: "Emisión de certificados Halal"}
+      - arquivo: "robo-averbacao.webp"
+        nome: {pt: "Averbação dos embarques", en: "Shipment clearance checks", es: "Averbación de los embarques"}
+    legenda: {pt: "As janelas dos robôs, com dados de exemplo", en: "The bots' windows, with sample data", es: "Las ventanas de los robots, con datos de ejemplo"}
     itens:
       - nome: {pt: "Documentos de exportação", en: "Export documents", es: "Documentos de exportación"}
         pdf: true
