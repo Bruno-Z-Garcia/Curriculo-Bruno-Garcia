@@ -1,0 +1,545 @@
+# O currículo do Bruno Garcia, num arquivo só. Daqui saem a página (zarcia.com.br/curriculo-bruno-garcia, nos três
+# idiomas) e os três PDFs. Mudou alguma coisa: edite aqui e rode o publicar.py (ver o README).
+#
+# Regras:
+#   - texto que muda com o idioma vai em pt, en e es; o que é igual nos três (Python, Docker...) vai direto;
+#   - texto direto, como se fala, sem frase de efeito;
+#   - projeto sigiloso não entra, nem sem o nome do cliente;
+#   - link só https://; arquivo só pelo nome, da pasta dele.
+
+nome: "Bruno Garcia"
+cargo:
+  pt: "Desenvolvedor Pleno"
+  en: "Mid-level Software Developer"
+  es: "Desarrollador Semi Senior"
+areas:
+  pt: "Automação (RPA), sistemas web e IA"
+  en: "Automation (RPA), web systems and AI"
+  es: "Automatización (RPA), sistemas web e IA"
+local:
+  pt: "Curitiba, PR"
+  en: "Curitiba, Brazil"
+  es: "Curitiba, Brasil"
+email: "bg5306453@gmail.com"
+whatsapp: "5541998476818"
+whatsapp_exibido:
+  pt: "(41) 9 9847-6818"
+  en: "+55 41 9 9847-6818"
+  es: "+55 41 9 9847-6818"
+linkedin: "https://www.linkedin.com/in/bruno-garcia-dev/"
+github: "https://github.com/Bruno-Z-Garcia"
+mensagem:
+  pt: "Olá, Bruno! Vi o seu currículo e gostaria de conversar."
+  en: "Hi, Bruno! I saw your resume and would like to talk."
+  es: "¡Hola, Bruno! Vi tu currículum y me gustaría conversar."
+
+chamada:
+  pt: "Monto o robô, o painel que a equipe usa e o servidor onde tudo roda."
+  en: "I build the bot, the dashboard the team uses and the server it all runs on."
+  es: "Hago el robot, el panel que usa el equipo y el servidor donde todo corre."
+descricao:
+  pt: "Currículo de Bruno Garcia, desenvolvedor pleno em Curitiba: automação de processos (RPA) com Python e Playwright, sistemas web com Flask e PostgreSQL, IA aplicada, Docker, Linux e cibersegurança."
+  en: "Resume of Bruno Garcia, mid-level software developer in Curitiba, Brazil: process automation (RPA) with Python and Playwright, web systems with Flask and PostgreSQL, applied AI, Docker, Linux and cybersecurity."
+  es: "Currículum de Bruno Garcia, desarrollador semi senior en Curitiba, Brasil: automatización de procesos (RPA) con Python y Playwright, sistemas web con Flask y PostgreSQL, IA aplicada, Docker, Linux y ciberseguridad."
+
+# as palavras em volta da foto
+constelacao: ["Python", "Playwright", "Flask", "PostgreSQL", "Docker", "Linux", "JavaScript", "C#", "C", "SQL", "Selenium", "OpenAI", "Anthropic", "Node.js", "NGINX", "Azure", "AWS", "GitHub Actions", "Kali Linux", "Cloudflare", "OR-Tools", "Power Automate", "TypeScript", "Git"]
+
+numeros:
+  - valor: "+30"
+    nome: {pt: "robôs e automações", en: "bots and automations", es: "robots y automatizaciones"}
+  - valor: "+4"
+    nome: {pt: "anos em tecnologia", en: "years in technology", es: "años en tecnología"}
+  - valor: "+5"
+    nome: {pt: "sistemas completos", en: "complete systems", es: "sistemas completos"}
+  - valor: "+20k"
+    nome: {pt: "linhas de código", en: "lines of code", es: "líneas de código"}
+
+sobre:
+  - pt: "Trabalho com tecnologia há mais de 4 anos, com foco em automação de processos: robôs, painéis e integrações que tiram trabalho manual da rotina das equipes."
+    en: "I have worked in technology for over 4 years, focused on process automation: bots, dashboards and integrations that take manual work out of a team's routine."
+    es: "Trabajo en tecnología desde hace más de 4 años, con foco en la automatización de procesos: robots, paneles e integraciones que quitan trabajo manual de la rutina de los equipos."
+  - pt: "Cuido do projeto inteiro. Converso com quem faz o trabalho, mapeio o processo, defino a arquitetura, desenvolvo, coloco no ar e dou manutenção. Já fiz isso em logística, jurídico, comércio exterior e imobiliário."
+    en: "I take care of the whole project. I talk to the people who do the work, map the process, define the architecture, build it, put it live and maintain it. I have done this in logistics, legal, foreign trade and real estate."
+    es: "Me ocupo del proyecto entero. Converso con quien hace el trabajo, mapeo el proceso, defino la arquitectura, desarrollo, lo pongo en producción y le doy mantenimiento. Ya lo hice en logística, área jurídica, comercio exterior e inmobiliaria."
+  - pt: "Também estudo cibersegurança, com laboratório próprio em Kali Linux, e levo isso para o que entrego: login em dois fatores, cofre de credenciais, acesso por perfil e revisão de segurança antes de publicar."
+    en: "I also study cybersecurity, with my own Kali Linux lab, and bring it into what I deliver: two-factor login, a credential vault, role-based access and a security review before publishing."
+    es: "También estudio ciberseguridad, con laboratorio propio en Kali Linux, y lo aplico en lo que entrego: acceso en dos factores, bóveda de credenciales, acceso por perfil y revisión de seguridad antes de publicar."
+  - pt: "Antes do desenvolvimento passei por suporte e infraestrutura, no Tribunal de Justiça do Paraná e na SpaceSet. Fui escoteiro voluntário por 12 anos, e vem de lá a organização e o costume de levar um problema até o fim."
+    en: "Before development I worked in support and infrastructure, at the Court of Justice of Paraná and at SpaceSet. I was a volunteer scout for 12 years, and that is where the organization and the habit of seeing a problem through come from."
+    es: "Antes del desarrollo pasé por soporte e infraestructura, en el Tribunal de Justicia de Paraná y en SpaceSet. Fui scout voluntario durante 12 años, y de ahí vienen la organización y la costumbre de llevar un problema hasta el final."
+
+# o parágrafo de abertura do PDF
+resumo:
+  pt: "Desenvolvedor com mais de 4 anos em tecnologia, formado em Gestão da Tecnologia da Informação (UniCuritiba). Atuo de ponta a ponta e com autonomia: converso com a área de negócio, mapeio o processo, defino a arquitetura, desenvolvo, implanto e sustento robôs, painéis, sites e integrações em produção. Especializado em automação de processos (RPA) com Python, Playwright, Selenium e Flask, com PostgreSQL, Docker, Linux e CI/CD. Experiência com APIs REST, automação de documentos, dashboards e IA (APIs OpenAI e Anthropic) em logística, jurídico, comércio exterior e imobiliário. Conhecimento em cibersegurança e testes de intrusão (pentest), com laboratório próprio em Kali Linux."
+  en: "Software developer with over 4 years in technology and a degree in Information Technology Management (UniCuritiba). I work end to end and autonomously: I talk to the business area, map the process, define the architecture, build, deploy and support bots, dashboards, websites and integrations in production. Specialized in process automation (RPA) with Python, Playwright, Selenium and Flask, along with PostgreSQL, Docker, Linux and CI/CD. Experience with REST APIs, document automation, dashboards and AI (OpenAI and Anthropic APIs) in logistics, legal, foreign trade and real estate. Knowledge of cybersecurity and penetration testing, practiced in my own Kali Linux lab."
+  es: "Desarrollador con más de 4 años en tecnología, graduado en Gestión de Tecnología de la Información (UniCuritiba). Trabajo de punta a punta y con autonomía: converso con el área de negocio, mapeo el proceso, defino la arquitectura, desarrollo, implanto y doy soporte a robots, paneles, sitios e integraciones en producción. Especializado en automatización de procesos (RPA) con Python, Playwright, Selenium y Flask, con PostgreSQL, Docker, Linux y CI/CD. Experiencia con APIs REST, automatización de documentos, dashboards e IA (APIs OpenAI y Anthropic) en logística, área jurídica, comercio exterior e inmobiliaria. Conocimientos en ciberseguridad y pruebas de penetración (pentest), con laboratorio propio en Kali Linux."
+
+experiencias:
+  - empresa: "Cargolift Logística"
+    local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    logo: "logo-cargolift.svg"
+    atual: true
+    cargos:
+      - nome:
+          pt: "Analista de Desenvolvimento de Sistemas Pleno"
+          en: "Systems Development Analyst, Mid-level"
+          es: "Analista de Desarrollo de Sistemas Semi Senior"
+        inicio: "2026-09"
+        fim: ""
+        texto:
+          pt: "Faço parte do CDI (Centro de Desenvolvimento e Inovação), a equipe que desenvolve e sustenta as automações, os painéis e as integrações usados pelas áreas da empresa."
+          en: "I am part of the CDI (Development and Innovation Center), the team that builds and supports the automations, dashboards and integrations used across the company."
+          es: "Formo parte del CDI (Centro de Desarrollo e Innovación), el equipo que desarrolla y da soporte a las automatizaciones, los paneles y las integraciones que usan las áreas de la empresa."
+        pontos:
+          - pt: "Robôs de automação (RPA) para a operação, o fiscal, a controladoria e o RH, com Python, Playwright e integrações via REST."
+            en: "Automation bots (RPA) for operations, tax, controllership and HR, with Python, Playwright and REST integrations."
+            es: "Robots de automatización (RPA) para la operación, el área fiscal, la contraloría y RR. HH., con Python, Playwright e integraciones vía REST."
+          - pt: "Sustentação dos robôs em produção: monitoramento, correções e análise de causa raiz dos casos trazidos pelas áreas."
+            en: "Production support of the bots: monitoring, fixes and root cause analysis of the cases raised by the departments."
+            es: "Soporte de los robots en producción: monitoreo, correcciones y análisis de causa raíz de los casos planteados por las áreas."
+          - pt: "Orquestrador de automações: projeto e desenvolvo a central própria para cadastrar, agendar, executar e acompanhar os robôs, com logs em tempo real e controle de acesso por perfil."
+            en: "Automation orchestrator: I design and build the in-house hub to register, schedule, run and monitor the bots, with real-time logs and role-based access control."
+            es: "Orquestador de automatizaciones: diseño y desarrollo la central propia para registrar, programar, ejecutar y seguir los robots, con logs en tiempo real y control de acceso por perfil."
+          - pt: "Painéis web em Flask para as áreas operarem e acompanharem as automações, com dashboards, perfis de acesso e auditoria."
+            en: "Web apps in Flask for the departments to operate and track the automations, with charts, access profiles and auditing."
+            es: "Paneles web en Flask para que las áreas operen y sigan las automatizaciones, con dashboards, perfiles de acceso y auditoría."
+          - pt: "CI/CD, infraestrutura e segurança: build e deploy com Docker, servidores Linux, autenticação em dois fatores e esteira de DevSecOps."
+            en: "CI/CD, infrastructure and security: build and deployment with Docker, Linux servers, two-factor authentication and a DevSecOps pipeline."
+            es: "CI/CD, infraestructura y seguridad: build y deploy con Docker, servidores Linux, autenticación en dos factores y pipeline de DevSecOps."
+
+  - empresa: {pt: "Plenna Comércio Exterior", en: "Plenna Comércio Exterior", es: "Plenna Comércio Exterior"}
+    local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    logo: "logo-plenna.png"
+    atual: true
+    cargos:
+      - nome:
+          pt: "Desenvolvedor RPA Pleno (autônomo)"
+          en: "RPA Developer, Mid-level (freelance)"
+          es: "Desarrollador RPA Semi Senior (freelance)"
+        inicio: "2026-04"
+        fim: ""
+        texto:
+          pt: "Automações para comércio exterior e rotinas administrativas, os sistemas internos da empresa e a infraestrutura que sustenta tudo isso."
+          en: "Automations for foreign trade and administrative routines, the company's internal systems and the infrastructure behind them."
+          es: "Automatizaciones para comercio exterior y rutinas administrativas, los sistemas internos de la empresa y la infraestructura que sostiene todo eso."
+        pontos:
+          - pt: "Robôs com Python, C#, Playwright e Selenium para processos de comércio exterior, com leitura e geração de documentos."
+            en: "Bots with Python, C#, Playwright and Selenium for foreign trade processes, with document reading and generation."
+            es: "Robots con Python, C#, Playwright y Selenium para procesos de comercio exterior, con lectura y generación de documentos."
+          - pt: "Leitura de documentos com IA (API Anthropic): Packing List e BL para certificação e extratos bancários lançados no painel financeiro."
+            en: "Document reading with AI (Anthropic API): Packing List and BL for certification, and bank statements posted to the finance dashboard."
+            es: "Lectura de documentos con IA (API Anthropic): Packing List y BL para certificación y extractos bancarios cargados en el panel financiero."
+          - pt: "Sistemas internos e aplicações web, integrações via APIs, servidores, migração de sistemas e dados e cloud (Microsoft Azure)."
+            en: "Internal systems and web applications, API integrations, servers, system and data migration and cloud (Microsoft Azure)."
+            es: "Sistemas internos y aplicaciones web, integraciones vía APIs, servidores, migración de sistemas y datos y cloud (Microsoft Azure)."
+
+  - empresa: "Estalk Advogados"
+    local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    logo: "logo-estalk.png"
+    cargos:
+      - nome:
+          pt: "Desenvolvedor RPA Pleno"
+          en: "RPA Developer, Mid-level"
+          es: "Desarrollador RPA Semi Senior"
+        inicio: "2026-02"
+        fim: "2026-09"
+        texto:
+          pt: "Responsável por todo o ciclo das soluções do escritório: requisitos, arquitetura, desenvolvimento, implantação e manutenção em produção."
+          en: "Responsible for the full cycle of the firm's solutions: requirements, architecture, development, deployment and maintenance in production."
+          es: "Responsable de todo el ciclo de las soluciones del despacho: requisitos, arquitectura, desarrollo, implantación y mantenimiento en producción."
+        pontos:
+          - pt: "Robôs e aplicações com Python, C#, Power Automate Desktop, Selenium, Playwright e IA (API OpenAI) para processos jurídicos e administrativos."
+            en: "Bots and applications with Python, C#, Power Automate Desktop, Selenium, Playwright and AI (OpenAI API) for legal and administrative processes."
+            es: "Robots y aplicaciones con Python, C#, Power Automate Desktop, Selenium, Playwright e IA (API OpenAI) para procesos jurídicos y administrativos."
+          - pt: "Integrações via APIs com sistemas jurídicos (CPJ, XJUS e Preâmbulo) e automação de documentos em PDF e Word."
+            en: "API integrations with legal systems (CPJ, XJUS and Preâmbulo) and PDF and Word document automation."
+            es: "Integraciones vía APIs con sistemas jurídicos (CPJ, XJUS y Preâmbulo) y automatización de documentos en PDF y Word."
+          - pt: "Aplicações web com Flask, APIs REST e bancos relacionais, com dashboards e indicadores."
+            en: "Web applications with Flask, REST APIs and relational databases, with dashboards and indicators."
+            es: "Aplicaciones web con Flask, APIs REST y bases relacionales, con dashboards e indicadores."
+      - nome:
+          pt: "Desenvolvedor RPA Júnior"
+          en: "RPA Developer, Junior"
+          es: "Desarrollador RPA Junior"
+        inicio: "2024-07"
+        fim: "2026-02"
+        pontos:
+          - pt: "Robôs com Python, Selenium e Power Automate: automações web, geração automática de documentos, tratamento de dados e integração entre plataformas."
+            en: "Bots with Python, Selenium and Power Automate: web automations, automatic document generation, data processing and integration across platforms."
+            es: "Robots con Python, Selenium y Power Automate: automatizaciones web, generación automática de documentos, tratamiento de datos e integración entre plataformas."
+          - pt: "Backend com Flask, interfaces web, modelagem de banco MySQL e integrações via APIs."
+            en: "Backend with Flask, web interfaces, MySQL database modeling and API integrations."
+            es: "Backend con Flask, interfaces web, modelado de base MySQL e integraciones vía APIs."
+
+  - empresa:
+      pt: "Tribunal de Justiça do Paraná (TJPR)"
+      en: "Court of Justice of Paraná (TJPR)"
+      es: "Tribunal de Justicia de Paraná (TJPR)"
+    local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    cargos:
+      - nome: {pt: "Estagiário de TI", en: "IT Intern", es: "Pasante de TI"}
+        inicio: "2023-05"
+        fim: "2024-07"
+        pontos:
+          - pt: "Suporte técnico a usuários, manutenção de equipamentos e apoio à infraestrutura (redes, impressoras, ramais e telefonia)."
+            en: "Technical support to users, equipment maintenance and infrastructure support (networks, printers, extensions and telephony)."
+            es: "Soporte técnico a usuarios, mantenimiento de equipos y apoyo a la infraestructura (redes, impresoras, extensiones y telefonía)."
+
+  - empresa: "SpaceSet"
+    local: {pt: "Curitiba, PR", en: "Curitiba, Brazil", es: "Curitiba, Brasil"}
+    cargos:
+      - nome: {pt: "Analista de TI", en: "IT Analyst", es: "Analista de TI"}
+        inicio: "2021-08"
+        fim: "2022-09"
+        pontos:
+          - pt: "Suporte técnico, administração de sistemas corporativos e gerenciamento da infraestrutura de TI."
+            en: "Technical support, administration of corporate systems and IT infrastructure management."
+            es: "Soporte técnico, administración de sistemas corporativos y gestión de la infraestructura de TI."
+
+# Os projetos, por área. `destaque` põe o projeto nos cartões grandes, com a `imagem` (de static/img/site do portal) ou
+# o desenho da `figura`; `pdf` põe no PDF.
+projetos:
+  - chave: "zarcia"
+    nome: "ZARCIA"
+    texto:
+      pt: "A minha marca: o portal, os sites, os robôs e os painéis que faço para os clientes dela."
+      en: "My own brand: the portal, the websites, the bots and the dashboards I build for its clients."
+      es: "Mi propia marca: el portal, los sitios, los robots y los paneles que hago para sus clientes."
+    itens:
+      - nome: {pt: "Portal ZARCIA", en: "ZARCIA Portal", es: "Portal ZARCIA"}
+        destaque: true
+        imagem: "orquestrador.webp"
+        site: "https://zarcia.com.br"
+        pdf: true
+        texto:
+          pt: "O portal onde cada cliente entra com o próprio login, abre os painéis dele e acompanha os robôs: fila de execução, agendamentos, log ao vivo, cofre de credenciais cifrado, permissões item por item e isolamento entre empresas. Roda num servidor Linux que eu mesmo configurei e mantenho."
+          en: "The portal where each client signs in, opens their dashboards and follows their bots: run queue, schedules, live logs, an encrypted credential vault, item-by-item permissions and isolation between companies. It runs on a Linux server I set up and maintain myself."
+          es: "El portal donde cada cliente entra con su propio usuario, abre sus paneles y sigue sus robots: cola de ejecución, programaciones, log en vivo, bóveda de credenciales cifrada, permisos ítem por ítem y aislamiento entre empresas. Corre en un servidor Linux que yo mismo configuré y mantengo."
+        tecnologias: ["Python", "Flask", "PostgreSQL", "Docker", "NGINX", "Cloudflare", "GitHub Actions"]
+      - nome: {pt: "Site da Miami Imobiliária", en: "Miami Imobiliária website", es: "Sitio de Miami Imobiliária"}
+        destaque: true
+        imagem: "miami.webp"
+        site: "https://www.miamiimobiliaria.com.br"
+        pdf: true
+        texto:
+          pt: "O site novo da imobiliária, com os imóveis vindo direto do CRM pela API, busca com filtros, blog e a publicação inteira por minha conta: servidor, domínio, segurança e a migração dos e-mails da empresa."
+          en: "The agency's new website, with properties coming straight from the CRM through its API, filtered search, a blog and the whole launch on me: server, domain, security and the migration of the company's email."
+          es: "El sitio nuevo de la inmobiliaria, con las propiedades llegando directo del CRM por la API, búsqueda con filtros, blog y toda la publicación a mi cargo: servidor, dominio, seguridad y la migración de los correos de la empresa."
+        tecnologias: ["Node.js", "Express", "JavaScript", "HTML · CSS", "NGINX", "Cloudflare"]
+      - nome: {pt: "Escala de trabalho 5x2, Posto Hoshina", en: "5x2 work schedule, Posto Hoshina", es: "Turnos de trabajo 5x2, Posto Hoshina"}
+        destaque: true
+        figura: "escala"
+        pdf: true
+        texto:
+          pt: "Um robô monta a escala do mês de um posto que abre todos os dias, com um resolvedor de restrições que respeita as folgas, os domingos e o mínimo de gente em cada turno. No painel, o dono vê, ajusta e é avisado quando uma troca quebra alguma regra."
+          en: "A bot builds the monthly schedule for a gas station that opens every day, using a constraint solver that respects days off, Sundays and the minimum staff for each shift. In the dashboard, the owner views it, adjusts it and is warned when a swap breaks a rule."
+          es: "Un robot arma los turnos del mes de una estación de servicio que abre todos los días, con un solucionador de restricciones que respeta los descansos, los domingos y el mínimo de personas por turno. En el panel, el dueño los ve, los ajusta y recibe un aviso cuando un cambio rompe alguna regla."
+        tecnologias: ["Python", "OR-Tools", "Flask", "Playwright"]
+      - nome: {pt: "Rescisão de locação com IA, Miami", en: "Lease termination with AI, Miami", es: "Rescisión de alquiler con IA, Miami"}
+        pdf: true
+        texto:
+          pt: "A pessoa anexa os documentos da desocupação e recebe o demonstrativo em PDF, com a conta item por item. A IA só lê os documentos; o cálculo é do sistema, coberto por testes."
+          en: "The user attaches the move-out documents and gets the statement in PDF, with the math item by item. AI only reads the documents; the calculation is done by the system and covered by tests."
+          es: "La persona adjunta los documentos de la desocupación y recibe el detalle en PDF, con la cuenta ítem por ítem. La IA solo lee los documentos; el cálculo es del sistema, cubierto por pruebas."
+        tecnologias: ["Python", {pt: "API Anthropic", en: "Anthropic API", es: "API Anthropic"}, "Playwright", "pytest"]
+      - nome: {pt: "Blog com painel próprio, Miami", en: "Blog with its own dashboard, Miami", es: "Blog con panel propio, Miami"}
+        texto:
+          pt: "A equipe escreve, agenda e publica os artigos do site num editor em blocos, com SEO, perguntas frequentes e ligação com os imóveis."
+          en: "The team writes, schedules and publishes the site's articles in a block editor, with SEO, FAQs and links to the properties."
+          es: "El equipo escribe, programa y publica los artículos del sitio en un editor de bloques, con SEO, preguntas frecuentes y enlaces a las propiedades."
+        tecnologias: ["Flask", "JavaScript", "PostgreSQL", "SEO"]
+      - nome: {pt: "Check-up automático", en: "Automatic check-up", es: "Chequeo automático"}
+        texto:
+          pt: "De hora em hora um robô confere sites, certificados, e-mails e os outros robôs, e um painel mostra o que está em ordem e o que precisa de atenção."
+          en: "Every hour a bot checks websites, certificates, email and the other bots, and a dashboard shows what is fine and what needs attention."
+          es: "Cada hora un robot revisa sitios, certificados, correos y los demás robots, y un panel muestra lo que está en orden y lo que necesita atención."
+        tecnologias: ["Python", "Flask", "Microsoft Graph", "DNS"]
+
+  - chave: "logistica"
+    nome: {pt: "Logística", en: "Logistics", es: "Logística"}
+    texto: {pt: "Na Cargolift.", en: "At Cargolift.", es: "En Cargolift."}
+    itens:
+      - nome: {pt: "Orquestrador CDI", en: "CDI Orchestrator", es: "Orquestador CDI"}
+        pdf: true
+        texto:
+          pt: "Central das automações da empresa: catálogo de robôs, agendamentos, execuções com log ao vivo, runners, cofre de credenciais, monitoramento dos servidores e os painéis de cada área, com acesso por perfil e login Microsoft."
+          en: "The company's automation hub: bot catalog, schedules, runs with live logs, runners, credential vault, server monitoring and each department's dashboards, with role-based access and Microsoft sign-in."
+          es: "La central de las automatizaciones de la empresa: catálogo de robots, programaciones, ejecuciones con log en vivo, runners, bóveda de credenciales, monitoreo de servidores y los paneles de cada área, con acceso por perfil e inicio de sesión Microsoft."
+        tecnologias: ["Python", "Flask", "PostgreSQL", "Docker", "Microsoft Entra ID"]
+      - nome: {pt: "Robô de emissão no TMS", en: "TMS issuance bot", es: "Robot de emisión en el TMS"}
+        pdf: true
+        texto:
+          pt: "Reescrita completa do robô que emite para operações de e-commerce: gera e valida fretes, rateio, CT-e, CIOT e MDF-e, sempre pelo manifesto mais atrasado da fila."
+          en: "Full rewrite of the bot that issues documents for e-commerce operations: it generates and validates freight, cost apportionment, CT-e, CIOT and MDF-e (Brazilian transport documents), always starting from the most overdue manifest."
+          es: "Reescritura completa del robot que emite para operaciones de e-commerce: genera y valida fletes, prorrateo, CT-e, CIOT y MDF-e (documentos de transporte de Brasil), siempre por el manifiesto más atrasado de la cola."
+        tecnologias: ["Python", "Playwright", "REST", "PostgreSQL", "Docker"]
+      - nome: {pt: "Painel central de emissão", en: "Central issuance dashboard", es: "Panel central de emisión"}
+        texto:
+          pt: "O painel da equipe de emissão refeito e ligado ao robô novo: fila em tempo real, dashboards, perfis de acesso e log de ações, no lugar de fluxos do n8n."
+          en: "The issuance team's dashboard rebuilt and connected to the new bot: real-time queue, charts, access profiles and action log, replacing n8n flows."
+          es: "El panel del equipo de emisión rehecho y conectado al robot nuevo: cola en tiempo real, dashboards, perfiles de acceso y registro de acciones, en lugar de flujos de n8n."
+        tecnologias: ["Flask", "JavaScript", "HTML · CSS"]
+      - nome: {pt: "Consultas na Receita Federal", en: "Federal Revenue lookups", es: "Consultas en la Receita Federal"}
+        texto:
+          pt: "Dois robôs com painel: situação do CPF para o RH e Simples Nacional por CNPJ para o Fiscal. A área envia a planilha e recebe tudo preenchido."
+          en: "Two bots with dashboards: individual taxpayer status for HR and company tax regime for the Tax team. The team uploads a spreadsheet and gets it back filled in."
+          es: "Dos robots con panel: situación fiscal de personas para RR. HH. y régimen tributario de empresas para el área Fiscal. El área envía la planilla y la recibe completa."
+        tecnologias: ["Python", "Excel", "Flask"]
+      - nome: {pt: "Cadastro de motoristas (protótipo)", en: "Driver registration (prototype)", es: "Registro de conductores (prototipo)"}
+        texto:
+          pt: "Proposta de solução interna para o cadastro de motoristas, transportadores e veículos, com leitura dos documentos por IA e validação na ANTT."
+          en: "Proposal for an in-house solution to register drivers, carriers and vehicles, with AI document reading and validation with ANTT, the Brazilian land transport agency."
+          es: "Propuesta de solución interna para el registro de conductores, transportistas y vehículos, con lectura de documentos por IA y validación en la ANTT, la agencia brasileña de transporte terrestre."
+        tecnologias: ["Python", {pt: "IA", en: "AI", es: "IA"}, "ANTT"]
+
+  - chave: "comex"
+    nome: {pt: "Comércio exterior", en: "Foreign trade", es: "Comercio exterior"}
+    texto: {pt: "Na Plenna.", en: "At Plenna.", es: "En Plenna."}
+    itens:
+      - nome: {pt: "Documentos de exportação", en: "Export documents", es: "Documentos de exportación"}
+        pdf: true
+        texto:
+          pt: "Robôs que emitem DU-E, Certificado de Origem e certificação Halal a partir das planilhas de controle e dos documentos do embarque, e arquivam o que foi emitido."
+          en: "Bots that issue the DU-E (Brazilian export declaration), Certificates of Origin and Halal certification from tracking spreadsheets and shipping documents, and file what was issued."
+          es: "Robots que emiten la DU-E (declaración de exportación de Brasil), el Certificado de Origen y la certificación Halal a partir de planillas de control y de los documentos del embarque, y archivan lo emitido."
+        tecnologias: ["Python", "Playwright", {pt: "API Anthropic", en: "Anthropic API", es: "API Anthropic"}]
+      - nome: {pt: "Painel financeiro com extrato por IA", en: "Finance dashboard with AI bank statements", es: "Panel financiero con extractos por IA"}
+        texto:
+          pt: "Contas, extrato e faturamento num painel só. Um robô lê os extratos em PDF com IA, confere a soma com o saldo e lança cada linha no centro de custo certo."
+          en: "Accounts, statements and billing in a single dashboard. A bot reads the PDF bank statements with AI, checks the total against the balance and posts each line to the right cost center."
+          es: "Cuentas, extractos y facturación en un solo panel. Un robot lee los extractos en PDF con IA, verifica la suma con el saldo y carga cada línea en el centro de costo correcto."
+        tecnologias: ["Python", "Flask", "PostgreSQL", {pt: "API Anthropic", en: "Anthropic API", es: "API Anthropic"}]
+      - nome: {pt: "Rotinas de comércio exterior", en: "Foreign trade routines", es: "Rutinas de comercio exterior"}
+        texto:
+          pt: "Conferência da averbação dos embarques, e-mails preenchidos pelas planilhas de controle e impressão em lote de faturas e documentos, com interface para os operadores."
+          en: "Shipment clearance checks, emails filled in from tracking spreadsheets and batch printing of invoices and documents, with an interface for the operators."
+          es: "Verificación de la averbación de los embarques, correos completados desde las planillas de control e impresión por lotes de facturas y documentos, con interfaz para los operadores."
+        tecnologias: ["Python", "Excel", "CustomTkinter"]
+
+  - chave: "juridico"
+    nome: {pt: "Jurídico", en: "Legal", es: "Jurídico"}
+    texto:
+      pt: "Em escritórios de advocacia."
+      en: "At law firms."
+      es: "En despachos de abogados."
+    itens:
+      - nome: {pt: "Extração de processos nos tribunais", en: "Court case extraction", es: "Extracción de procesos en tribunales"}
+        pdf: true
+        texto:
+          pt: "O robô entra no sistema de cada tribunal (EPROC, e-SAJ, PJe e PROJUDI), baixa os autos, separa os documentos que importam e classifica cada andamento. Integrado à API DataJud do CNJ. Feito em equipe."
+          en: "The bot enters each court system (EPROC, e-SAJ, PJe and PROJUDI), downloads the case files, picks the documents that matter and classifies every update. Integrated with the CNJ DataJud API. Built as a team."
+          es: "El robot entra en el sistema de cada tribunal (EPROC, e-SAJ, PJe y PROJUDI), descarga los expedientes, separa los documentos que importan y clasifica cada movimiento. Integrado a la API DataJud del CNJ. Hecho en equipo."
+        tecnologias: ["Python", "Playwright", {pt: "API DataJud", en: "DataJud API", es: "API DataJud"}]
+      - nome: {pt: "Peças jurídicas com IA", en: "Legal documents with AI", es: "Escritos jurídicos con IA"}
+        texto:
+          pt: "Lê os documentos do processo, em PDF e Word, e gera a peça jurídica."
+          en: "Reads the case documents, in PDF and Word, and drafts the legal document."
+          es: "Lee los documentos del proceso, en PDF y Word, y genera el escrito jurídico."
+        tecnologias: ["Python", "Flask", {pt: "API OpenAI", en: "OpenAI API", es: "API OpenAI"}]
+      - nome: {pt: "Comprovantes de depósito judicial", en: "Judicial deposit receipts", es: "Comprobantes de depósito judicial"}
+        texto:
+          pt: "Tira o relatório de garantias do sistema jurídico e busca no portal do banco o comprovante de resgate de cada depósito, com o PDF salvo pelo nome do processo."
+          en: "Exports the collateral report from the legal system and fetches each deposit's withdrawal receipt from the bank's portal, saving the PDF under the case name."
+          es: "Exporta el informe de garantías del sistema jurídico y busca en el portal del banco el comprobante de rescate de cada depósito, con el PDF guardado por el nombre del proceso."
+        tecnologias: ["Python", "Playwright", "PDF", "Excel"]
+      - nome: {pt: "Sistema de análises jurídicas", en: "Legal analysis system", es: "Sistema de análisis jurídicos"}
+        texto:
+          pt: "Plataforma web com login por nível (advogados, supervisores e diretoria), formulários, geração de documentos e indicadores."
+          en: "Web platform with tiered logins (lawyers, supervisors and board), forms, document generation and indicators."
+          es: "Plataforma web con acceso por nivel (abogados, supervisores y dirección), formularios, generación de documentos e indicadores."
+        tecnologias: ["Python", "Flask", "JavaScript", "MySQL"]
+      - nome: {pt: "Rotinas do escritório", en: "Law firm routines", es: "Rutinas del despacho"}
+        texto:
+          pt: "Alvarás, guias, cálculos judiciais, petições iniciais e rotinas da controladoria."
+          en: "Judicial release orders, court fee slips, judicial calculations, initial pleadings and controllership routines."
+          es: "Autorizaciones judiciales, guías de pago, cálculos judiciales, demandas iniciales y rutinas de contraloría."
+        tecnologias: ["Python", "Selenium", "Playwright"]
+      - nome: {pt: "Sinistros e agenda", en: "Claims and docket", es: "Siniestros y agenda"}
+        texto:
+          pt: "Robôs que tiram o histórico de sinistros dos portais das seguradoras e a agenda do sistema jurídico, e entregam planilha e JSON para os outros robôs."
+          en: "Bots that pull claims history from insurers' portals and the docket from the legal system, and deliver spreadsheets and JSON to the other bots."
+          es: "Robots que extraen el historial de siniestros de los portales de las aseguradoras y la agenda del sistema jurídico, y entregan planilla y JSON a los demás robots."
+        tecnologias: ["Python", "Playwright", "C#", "JSON"]
+      - nome: {pt: "E-mails do Outlook", en: "Outlook emails", es: "Correos de Outlook"}
+        texto:
+          pt: "Lê os e-mails de uma pasta, monta a planilha de controle e envia aos destinatários. Vai como instalador próprio, sem precisar de Python na máquina."
+          en: "Reads the emails in a folder, builds the tracking spreadsheet and sends it to the recipients. Ships with its own installer, no Python needed on the machine."
+          es: "Lee los correos de una carpeta, arma la planilla de control y la envía a los destinatarios. Va con instalador propio, sin necesitar Python en el equipo."
+        tecnologias: ["Python", "pywin32", "CustomTkinter", "PyInstaller"]
+      - nome: {pt: "Documentos duplicados", en: "Duplicate documents", es: "Documentos duplicados"}
+        texto:
+          pt: "Varre a base de documentos e acha os arquivos repetidos pelo conteúdo (SHA-256), e não pelo nome."
+          en: "Scans the document base and finds repeated files by content (SHA-256), not by name."
+          es: "Recorre la base de documentos y encuentra los archivos repetidos por el contenido (SHA-256), no por el nombre."
+        tecnologias: ["Python", "SHA-256"]
+
+  - chave: "sistemas"
+    nome: {pt: "Outros sistemas", en: "Other systems", es: "Otros sistemas"}
+    texto:
+      pt: "Aplicações web feitas do zero."
+      en: "Web applications built from scratch."
+      es: "Aplicaciones web hechas desde cero."
+    itens:
+      - nome: {pt: "Gestão de lojas", en: "Store management", es: "Gestión de tiendas"}
+        texto:
+          pt: "Controle de estoque, vendas, fluxo de caixa e análise de lucros."
+          en: "Inventory, sales, cash flow and profit analysis."
+          es: "Control de inventario, ventas, flujo de caja y análisis de ganancias."
+        tecnologias: ["Python", "Flask", "MySQL"]
+      - nome: {pt: "Controle financeiro", en: "Financial control", es: "Control financiero"}
+        texto:
+          pt: "Gestão financeira e cálculo da distribuição de lucros entre sócios, com relatórios e indicadores."
+          en: "Financial management and profit distribution among partners, with reports and indicators."
+          es: "Gestión financiera y cálculo de la distribución de ganancias entre socios, con informes e indicadores."
+        tecnologias: ["Python", "Flask"]
+      - nome: {pt: "Formulários corporativos", en: "Corporate forms", es: "Formularios corporativos"}
+        texto:
+          pt: "Aplicação com login e formulários estruturados para juntar e organizar os dados internos de uma empresa."
+          en: "Application with login and structured forms to collect and organize a company's internal data."
+          es: "Aplicación con acceso y formularios estructurados para reunir y organizar los datos internos de una empresa."
+        tecnologias: ["Flask", "MySQL"]
+      - nome: {pt: "Plataforma de gestão de automações", en: "Automation management platform", es: "Plataforma de gestión de automatizaciones"}
+        texto:
+          pt: "Cadastro, monitoramento e controle dos robôs e processos automatizados de uma empresa."
+          en: "Registration, monitoring and control of a company's bots and automated processes."
+          es: "Registro, monitoreo y control de los robots y procesos automatizados de una empresa."
+        tecnologias: ["Python", "Flask"]
+
+habilidades:
+  - nome: {pt: "Automação e RPA", en: "Automation and RPA", es: "Automatización y RPA"}
+    itens: ["Playwright", "Selenium", "Puppeteer", "Power Automate Desktop", "BotCity", "UiPath", "n8n", "Web Scraping", {pt: "Orquestração de robôs", en: "Bot orchestration", es: "Orquestación de robots"}]
+  - nome: {pt: "Linguagens", en: "Languages", es: "Lenguajes"}
+    itens: ["Python", "C#", "C", "SQL", "JavaScript", "TypeScript", "Java", "VBA"]
+  - nome: {pt: "Backend e APIs", en: "Backend and APIs", es: "Backend y APIs"}
+    itens: ["Flask", "Django", "Node.js", "Express", {pt: "APIs REST", en: "REST APIs", es: "APIs REST"}, "Microsoft Graph", "Entra ID", "pytest"]
+  - nome: {pt: "Inteligência artificial", en: "Artificial intelligence", es: "Inteligencia artificial"}
+    itens: [{pt: "API OpenAI", en: "OpenAI API", es: "API OpenAI"}, {pt: "API Anthropic", en: "Anthropic API", es: "API Anthropic"}, {pt: "Leitura de documentos", en: "Document reading", es: "Lectura de documentos"}, {pt: "Geração de documentos", en: "Document generation", es: "Generación de documentos"}, {pt: "Aprendizado de máquina", en: "Machine learning", es: "Aprendizaje automático"}]
+  - nome: {pt: "Bancos de dados", en: "Databases", es: "Bases de datos"}
+    itens: ["PostgreSQL", "MySQL", "SQL Server", "SQLite", "MongoDB"]
+  - nome: {pt: "Dados e documentos", en: "Data and documents", es: "Datos y documentos"}
+    itens: ["PDF", "Word", {pt: "Excel avançado", en: "Advanced Excel", es: "Excel avanzado"}, "Power BI", {pt: "Dashboards e KPIs", en: "Dashboards and KPIs", es: "Dashboards y KPIs"}]
+  - nome: {pt: "Web", en: "Web", es: "Web"}
+    itens: ["HTML", "CSS", "Sass", "Bootstrap", "React", "Angular"]
+  - nome: {pt: "DevOps e nuvem", en: "DevOps and cloud", es: "DevOps y nube"}
+    itens: ["Docker", "Linux", "Git", "GitHub Actions", "OneDev", "NGINX", "PM2", "Cloudflare", "Microsoft Azure", "AWS (EC2, RDS, S3)"]
+  - nome: {pt: "Cibersegurança", en: "Cybersecurity", es: "Ciberseguridad"}
+    itens: ["Pentest", "Kali Linux", "Nmap", "Burp Suite", "Metasploit", "sqlmap", "Hydra", "Gobuster", "ffuf", "Netcat", "LinPEAS", "Wireshark", "DevSecOps", "2FA"]
+
+formacao:
+  - nome:
+      pt: "Gestão da Tecnologia da Informação"
+      en: "Information Technology Management"
+      es: "Gestión de Tecnología de la Información"
+    escola: "UniCuritiba"
+    periodo: {pt: "2023 a 2025", en: "2023 to 2025", es: "2023 a 2025"}
+
+# do mais novo para o mais antigo; `arquivo` é o PDF em assets/Certificados
+certificados:
+  - nome: {pt: "Curso de C", en: "C Course", es: "Curso de C"}
+    escola: "Danki Code"
+    data: "2026-12"
+    horas: 5
+    credencial: "7c6a9882-4bdc-4ac3-9e32-2b15d2030751"
+    arquivo: "curso-c.pdf"
+    itens: ["C", {pt: "Lógica de programação", en: "Programming logic", es: "Lógica de programación"}]
+  - nome: {pt: "Curso de Git e GitHub Completo", en: "Complete Git and GitHub Course", es: "Curso de Git y GitHub Completo"}
+    escola: "Danki Code"
+    data: "2026-07"
+    horas: 2
+    credencial: "42005a71-df42-473b-aab7-4cec0ec08606"
+    arquivo: "curso-git.pdf"
+    itens: ["Git", "GitHub", "Branches", "Pull Request"]
+  - nome: {pt: "Curso Banco de Dados", en: "Database Course", es: "Curso de Bases de Datos"}
+    escola: "Danki Code"
+    data: "2026-07"
+    horas: 5
+    credencial: "7ee5ddd1-fda8-4863-8262-545c04ed2e5c"
+    arquivo: "curso-banco-de-dados.pdf"
+    itens: ["MySQL", "MongoDB", "SQL", {pt: "Modelagem", en: "Modeling", es: "Modelado"}, "AWS"]
+  - nome: {pt: "Curso de Automação Robótica de Processos (RPA)", en: "Robotic Process Automation (RPA) Course", es: "Curso de Automatización Robótica de Procesos (RPA)"}
+    escola: "Danki Code"
+    data: "2026-07"
+    horas: 25
+    credencial: "4dc14497-fb21-44af-a70f-7ba411acfe1a"
+    arquivo: "curso-rpa.pdf"
+    itens: ["UiPath", "Automate", "OCR", "REFramework"]
+  - nome: {pt: "Curso de C#", en: "C# Course", es: "Curso de C#"}
+    escola: "Danki Code"
+    data: "2026-07"
+    horas: 8
+    credencial: "7e5c980a-9ace-4cbd-9dc5-ff8165bc682c"
+    arquivo: "curso-csharp.pdf"
+    itens: ["C#", ".NET", {pt: "Orientação a objetos", en: "Object-oriented programming", es: "Orientación a objetos"}, "APIs"]
+  - nome: {pt: "Curso Node.js", en: "Node.js Course", es: "Curso Node.js"}
+    escola: "Danki Code"
+    data: "2026-06"
+    horas: 8
+    credencial: "d6c04f46-6fe7-444a-8033-ae5cbac7cbbc"
+    arquivo: "curso-nodejs.pdf"
+    itens: ["Node.js", "Express", "MongoDB", "Socket.io", "Puppeteer"]
+  - nome: {pt: "Curso de Inteligência Artificial", en: "Artificial Intelligence Course", es: "Curso de Inteligencia Artificial"}
+    escola: "Danki Code"
+    data: "2026-01"
+    horas: 7
+    credencial: "d68cb5ea-331e-4b25-9771-94055cdbf3e1"
+    arquivo: "curso-inteligencia-artificial.pdf"
+    itens: [{pt: "Aprendizado de máquina", en: "Machine learning", es: "Aprendizaje automático"}, {pt: "Agentes", en: "Agents", es: "Agentes"}, {pt: "Algoritmos de busca", en: "Search algorithms", es: "Algoritmos de búsqueda"}]
+  - nome: {pt: "Curso DevOps Essential", en: "DevOps Essential Course", es: "Curso DevOps Essential"}
+    escola: "Danki Code"
+    data: "2026-01"
+    horas: 3
+    credencial: "e5b26c47-640b-435b-b66d-e96073120807"
+    arquivo: "curso-devops.pdf"
+    itens: ["AWS", "EC2", "RDS", "S3"]
+  - nome: {pt: "Curso de Python Completo", en: "Complete Python Course", es: "Curso de Python Completo"}
+    escola: "Danki Code"
+    data: "2025-12"
+    horas: 28
+    credencial: "726f8c3d-04ba-409e-bc51-e8863cbb87e0"
+    arquivo: "curso-python.pdf"
+    itens: ["Python", "Django", {pt: "Orientação a objetos", en: "Object-oriented programming", es: "Orientación a objetos"}]
+  - nome: {pt: "Curso Webmaster Front-End Completo", en: "Complete Front-End Webmaster Course", es: "Curso Webmaster Front-End Completo"}
+    escola: "Danki Code"
+    data: "2025-12"
+    horas: 83
+    credencial: "ad40cdad-b214-4e01-9cfd-eea959158992"
+    arquivo: "curso-front-end.pdf"
+    itens: ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Angular"]
+  - nome: {pt: "Curso React Native", en: "React Native Course", es: "Curso React Native"}
+    escola: "Danki Code"
+    data: "2025-11"
+    horas: 2
+    credencial: "be3c09b0-0854-4dc0-ac18-fb2a7e73cf61"
+    arquivo: "curso-react-native.pdf"
+    itens: ["React Native", {pt: "Aplicativo de celular", en: "Mobile app", es: "Aplicación móvil"}]
+validar: "https://cursos.dankicode.com/validate-certificate"
+outros_cursos:
+  - nome: "Microsoft Azure"
+    escola: "Microsoft"
+    ano: "2022"
+  - nome: {pt: "Pacote Office 365", en: "Office 365 Suite", es: "Paquete Office 365"}
+    escola: "Educavy"
+    ano: "2022"
+
+idiomas:
+  - nome: {pt: "Português", en: "Portuguese", es: "Portugués"}
+    nivel: {pt: "nativo", en: "native", es: "nativo"}
+  - nome: {pt: "Espanhol", en: "Spanish", es: "Español"}
+    nivel: {pt: "intermediário", en: "intermediate", es: "intermedio"}
+  - nome: {pt: "Inglês", en: "English", es: "Inglés"}
+    nivel: {pt: "intermediário", en: "intermediate", es: "intermedio"}
+
+voluntariado:
+  pt: "Escoteiro voluntário por 12 anos: liderança de equipes, organização de atividades e formação de jovens."
+  en: "Volunteer scout for 12 years: team leadership, activity planning and youth development."
+  es: "Scout voluntario durante 12 años: liderazgo de equipos, organización de actividades y formación de jóvenes."
+
+# as empresas e escritórios da faixa de logos; o arquivo é a logo branca, em assets/Clientes
+clientes:
+  - {nome: "Cargolift", logo: "logo-cargolift.svg"}
+  - {nome: "Miami Imobiliária", logo: "logo-miami.png"}
+  - {nome: "Plenna Comex", logo: "logo-plenna.png"}
+  - {nome: "Posto Hoshina", logo: "logo-hoshina.png"}
+  - {nome: "Estalk Advogados", logo: "logo-estalk.png"}
+  - {nome: "Costódio & Cherpinsky", logo: "logo-custodio-cherpinsky.png"}
