@@ -17,7 +17,7 @@ logos e os certificados.
 | `assets/Clientes/` | as logos |
 | `assets/Foto_perfil.jpg` | a foto |
 | `assets/banner-linkedin.png` | a capa do perfil no LinkedIn |
-| `index*.html`, `style.css`, `script.js` | a versão antiga da página, no GitHub Pages |
+| `index*.html`, `style.css` | o endereço antigo, no GitHub Pages: só leva para a página nova |
 
 ## Preparar (uma vez em cada máquina)
 
