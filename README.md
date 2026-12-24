@@ -35,7 +35,8 @@ python -m venv .venv
 3. Conferir a página no portal e subir a versão dele. O `publicar.py` não põe nada no ar.
 
 **Certificado novo**: pôr o PDF em `assets/Certificados` e acrescentar a entrada em `certificados` (nome, arquivo, data,
-carga horária e a credencial). **Logo nova**: a versão branca, com fundo transparente, em `assets/Clientes`, e a entrada em
+carga horária e a credencial). O `publicar.py` faz as duas imagens dele: a da lista e a `-grande`, que abre no clique com o botão
+de baixar o PDF. **Logo nova**: a versão branca, com fundo transparente, em `assets/Clientes`, e a entrada em
 `clientes`.
 
 O cartão que aparece quando o endereço é colado numa conversa (`static/curriculo/cartao.jpg`, no portal) é uma foto da

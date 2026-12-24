@@ -3,8 +3,8 @@
     .venv\\Scripts\\python publicar.py                 (o portal na pasta ao lado, ..\\ZARCIA)
     .venv\\Scripts\\python publicar.py <pasta do portal>
 
-O que faz: os três PDFs (gerar_pdf.py), a foto sem o fundo, as logos, as telas dos projetos, a imagem de cada
-certificado e a cópia do curriculo.yaml. No portal, tudo cai em nucleo/curriculo.yaml e static/curriculo/. Depois é conferir no portal e subir
+O que faz: os três PDFs (gerar_pdf.py), a foto sem o fundo, as logos, as telas dos projetos, as imagens de cada
+certificado (a da lista e a que abre no clique) e a cópia do curriculo.yaml. No portal, tudo cai em nucleo/curriculo.yaml e static/curriculo/. Depois é conferir no portal e subir
 a versão dele: aqui nada vai ao ar.
 """
 
@@ -39,13 +39,14 @@ def foto(destino):
     imagem.save(destino, "WEBP", quality=90, method=6)
 
 
-def certificado(origem, destino):
-    """A primeira página do certificado como imagem (640 px de largura)."""
+def certificado(origem, destino, largura=640):
+    """A primeira página do certificado como imagem, desenhada no dobro do tamanho e reduzida, para as letras saírem lisas."""
     with pymupdf.open(origem) as documento:
         pagina = documento[0]
-        pontos = pagina.get_pixmap(matrix=pymupdf.Matrix(1280 / pagina.rect.width, 1280 / pagina.rect.width))
+        escala = 2 * largura / pagina.rect.width
+        pontos = pagina.get_pixmap(matrix=pymupdf.Matrix(escala, escala))
     imagem = Image.frombytes("RGB", (pontos.width, pontos.height), pontos.samples)
-    imagem.resize((640, round(640 * imagem.height / imagem.width)), Image.LANCZOS).save(destino, "WEBP", quality=82, method=6)
+    imagem.resize((largura, round(largura * imagem.height / imagem.width)), Image.LANCZOS).save(destino, "WEBP", quality=82, method=6)
 
 
 def publicar(portal):
@@ -68,6 +69,7 @@ def publicar(portal):
         origem = ASSETS / "Certificados" / curso["arquivo"]
         shutil.copyfile(origem, pasta / "certificados" / curso["arquivo"])
         certificado(origem, pasta / "certificados" / (origem.stem + ".webp"))
+        certificado(origem, pasta / "certificados" / (origem.stem + "-grande.webp"), 1600)
     shutil.copyfile(RAIZ / "curriculo.yaml", portal / "nucleo" / "curriculo.yaml")
     print(f"{len(pdfs)} PDFs, {len(cv['certificados'])} certificados e o conteúdo em {portal}")
 
